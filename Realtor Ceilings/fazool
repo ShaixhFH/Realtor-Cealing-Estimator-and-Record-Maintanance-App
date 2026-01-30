@@ -1,0 +1,3583 @@
+//import UIKit
+//
+//var CompT_CustomerName = UserDefaults.standard.array(forKey: "CompT_CustomerName") as? [String] ?? []
+//var CompT_CustomerAddress = UserDefaults.standard.array(forKey: "CompTCustomerAddress") as? [String] ?? []
+//var CompT_CustomerPhone = UserDefaults.standard.array(forKey: "CompT_CustomerPhNum") as? [String] ?? []
+//var CompT_CustomerArea = UserDefaults.standard.array(forKey: "CompT_CustomerArea") as? [String] ?? []
+//var CompTCeilingCategory = UserDefaults.standard.array(forKey: "CompTCeilingCategory") as? [String] ?? []
+//var CompTHookCategory = UserDefaults.standard.array(forKey: "CompTHookCategory") as? [String] ?? []
+//var CompTBindingCategory = UserDefaults.standard.array(forKey: "CompTBindingCategory") as? [String] ?? []
+//var CompT_Area = UserDefaults.standard.array(forKey: "CompT_Area") as? [Double] ?? []
+//var CompTExpense = UserDefaults.standard.array(forKey: "CompTExpense") as? [Double] ?? []
+//var CompTStartDates = UserDefaults.standard.array(forKey: "CompTStartDates") as? [Date] ?? []
+//
+////var CompleteDates: [Date] = []
+//var CompleteDates = UserDefaults.standard.array(forKey: "CompleteDates") as? [Date] ?? []
+//
+//func CompTsaveSelection() {
+//    UserDefaults.standard.set(CompT_Area, forKey: "CompT_Area")
+//    UserDefaults.standard.set(CompTExpense, forKey: "CompTExpense")
+//    UserDefaults.standard.set(CompTCeilingCategory, forKey: "CompTCeilingCategory")
+//    UserDefaults.standard.set(CompTBindingCategory, forKey: "CompTBindingCategory")
+//    UserDefaults.standard.set(CompTHookCategory, forKey: "CompTHookCategory")
+//    UserDefaults.standard.set(CompTStartDates, forKey: "CompTStartDates")
+//    UserDefaults.standard.set(CompleteDates, forKey: "CompleteDates")
+//}
+//
+//class Completed_Project_Detail: UIViewController {
+//
+//    var CompTIndex: Int?
+//
+//    class MainContainerView: UIView {
+//        func ViewContainer() -> UIView  {
+//            let view  = UIView()
+//            view.backgroundColor = .mainTop
+//            view.layer.masksToBounds = true
+//            return view
+//        }
+//        class AddProjectContainerView: UIView {
+//            func SubViewContainer() -> UIView  {
+//                let view  = UIView()
+//                view.backgroundColor = .white
+//                view.layer.cornerRadius = 30
+//                view.layer.masksToBounds = true
+//                return view
+//            }
+//
+//            func Ceiling(CeilingName: String) -> UITextField {
+//                let txt = UITextField()
+//                txt.text = "\(CeilingName)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 18)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 230, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Ceiling-Category"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//            func Hook(HookName: String) -> UITextField {
+//                let txt = UITextField()
+//                txt.text = "\(HookName)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 18)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false // Making it non-editable
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 230, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Hook-Category"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                label.textColor = .darkGray
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//            func Bindind(BindingName: String) -> UITextField {
+//                let txt = UITextField()
+//                txt.text = "\(BindingName)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 18)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 230, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Binding-Category"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//            func Area(Area: Double) -> UITextField {
+//                let txt = UITextField()
+//                txt.text = "\(Area) ft²"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 230, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Total Area"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//            func Total_Price(Total_Price: Double) -> UITextField {
+//                let txt = UITextField()
+//                txt.text = "\(Total_Price) Rs."
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 15
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 230, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Paid Amount"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//
+//                return txt
+//            }
+//
+//            func StartDate(SDate: Date) -> UITextField {
+//                let txt = UITextField()
+//                let formatter = DateFormatter()
+//                formatter.dateFormat = "dd-MM-yyyy"
+//                txt.text = formatter.string(from: SDate)
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false // Make it non-editable
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Start Date"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//            func CompleteDate(CDate: Date) -> UITextField {
+//                let txt = UITextField()
+//                let formatter = DateFormatter()
+//                formatter.dateFormat = "dd-MM-yyyy"
+//                txt.text = formatter.string(from: CDate)
+//
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false // Make it non-editable
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Complete Date"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//            func Complete_Time(CTime: Double) -> UITextField {
+//                let txt = UITextField()
+//                txt.text = "\(CTime)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 15
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 230, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Complete-Time"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//
+//                return txt
+//            }
+//            func Heading(ProjectName: String) -> UIView {
+//                let containerView = UIView()
+//                containerView.layer.cornerRadius = 15
+//                containerView.backgroundColor = .white
+//                containerView.translatesAutoresizingMaskIntoConstraints = false
+//                let headtext = UILabel()
+//                headtext.text = " \(ProjectName)"
+//                headtext.textColor = .black
+//                headtext.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+//                headtext.textAlignment = .center
+//                headtext.translatesAutoresizingMaskIntoConstraints = false
+//                containerView.addSubview(headtext)
+//
+//                UIKit.NSLayoutConstraint.activate([
+//                    headtext.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+//                    headtext.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+//                    containerView.heightAnchor.constraint(equalToConstant: 50),
+//                    containerView.widthAnchor.constraint(equalToConstant: 180)
+//                ])
+//                return containerView
+//            }
+//            func Cancel() -> UIButton {
+//                let button = UIButton(type: .system)
+//                button.setTitle("Cancel", for: .normal)
+//                button.setTitleColor(.white, for: .normal)
+//                button.backgroundColor = .AddButton
+//                button.layer.cornerRadius = 18
+//                button.titleLabel?.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+//                button.translatesAutoresizingMaskIntoConstraints = false
+//                return button
+//            }
+//        }
+//    }
+////    Main
+//    override func viewDidLoad() {
+//        super.viewDidLoad()
+//        view.backgroundColor = .white
+//        let logoImageView = UIImageView()
+//        logoImageView.image = UIImage(named: "Logo")
+//        logoImageView.contentMode = .scaleAspectFit
+//        logoImageView.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(logoImageView)
+//
+//
+//        let MainClass = MainContainerView()
+//        MainClass.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(MainClass)
+//
+//        let Class = MainContainerView.AddProjectContainerView()
+//        Class.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(Class)
+//
+//        let View = MainClass.ViewContainer()
+//        view.addSubview(View)
+//        View.translatesAutoresizingMaskIntoConstraints = false
+//
+//        UIKit.NSLayoutConstraint.activate([
+//            View.leftAnchor.constraint(equalTo: view.leftAnchor),
+//            View.rightAnchor.constraint(equalTo: view.rightAnchor),
+//            View.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+//            View.heightAnchor.constraint(equalTo: view.heightAnchor, multiplier: 0.837)
+//        ])
+//
+//        let SubView = Class.SubViewContainer()
+//        view.addSubview(SubView)
+//        SubView.translatesAutoresizingMaskIntoConstraints = false
+//
+//        UIKit.NSLayoutConstraint.activate([
+//            SubView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 16.5),
+//            SubView.rightAnchor.constraint(equalTo: view.rightAnchor),
+//            SubView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -40),
+//            SubView.heightAnchor.constraint(equalTo: view.heightAnchor, multiplier: 0.70),
+//            SubView.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: 0.92)
+//        ])
+//
+//        UIKit.NSLayoutConstraint.activate([
+//            logoImageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -20),
+//            logoImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+//            logoImageView.widthAnchor.constraint(equalToConstant: 100),
+//            logoImageView.heightAnchor.constraint(equalToConstant: 100)
+//        ])
+//        let totalArea = UserDefaults.standard.array(forKey: "CompT_Area") as? [Double] ?? []
+//        let totalPrice = UserDefaults.standard.array(forKey: "CompTExpense") as? [Double] ?? []
+//        let ceilingCategory = UserDefaults.standard.array(forKey: "CompTCeilingCategory") as? [String] ?? []
+//        let hookCategory = UserDefaults.standard.array(forKey: "CompTHookCategory") as? [String] ?? []
+//        let bindingCategory = UserDefaults.standard.array(forKey: "CompTBindingCategory") as? [String] ?? []
+//        let startDate = UserDefaults.standard.array(forKey: "CompTStartDates") as? [Date] ?? []
+//        let completeDate = UserDefaults.standard.array(forKey: "CompleteDates") as? [Date] ?? []
+//        if CompTIndex ?? 0 < totalArea.count {
+//            let index = CompTIndex
+//            let area = totalArea[index ?? 0]
+//            let price = totalPrice[index ?? 0]
+//            let ceiling = ceilingCategory[index ?? 0]
+//            let hook = hookCategory[index ?? 0]
+//            let binding = bindingCategory[index ?? 0]
+//            let Ceiling = Class.Ceiling(CeilingName: ceiling)
+//            let Sdate = startDate[index ?? 0]
+//            let Edate = completeDate[index ?? 0]
+//            SubView.addSubview(Ceiling)
+//            Ceiling.frame = CGRect(x: 20, y: 15, width: 330, height: 60)
+//            let Hook = Class.Hook(HookName: hook)
+//            SubView.addSubview(Hook)
+//            Hook.frame = CGRect(x: 20, y: 90, width: 330, height: 60)
+//
+//            let Binding = Class.Bindind(BindingName: binding)
+//            SubView.addSubview(Binding)
+//            Binding.frame = CGRect(x: 20, y: 165, width: 330, height: 60)
+//
+//            let StartTime = Class.StartDate(SDate: Sdate)
+//            SubView.addSubview(StartTime)
+//            StartTime.frame = CGRect(x: 20, y: 240, width: 330, height: 60)
+//
+//            let EndTime = Class.CompleteDate(CDate: Edate)
+//            SubView.addSubview(EndTime)
+//            EndTime.frame = CGRect(x: 20, y: 315, width: 330, height: 60)
+//
+//            let text = Class.Area(Area: area)
+//            SubView.addSubview(text)
+//            text.frame = CGRect(x: 20, y: 390, width: 330, height: 60)
+//
+//            let priceText = Class.Total_Price(Total_Price: price)
+//            SubView.addSubview(priceText)
+//            priceText.frame = CGRect(x: 20, y: 465, width: 330, height: 60)
+//        }else {
+//                print("Invalid index or no data found")
+//        }
+//        let pageName = Class.Heading(ProjectName: "Estimated Price")
+//        View.addSubview(pageName)
+//        NSLayoutConstraint.activate([
+//            pageName.centerXAnchor.constraint(equalTo: view.centerXAnchor, constant: -90),
+//            pageName.centerYAnchor.constraint(equalTo: view.centerYAnchor, constant: -255)
+//        ])
+//        let Cancelbutton = Class.Cancel()
+//        SubView.addSubview(Cancelbutton)
+//        NSLayoutConstraint.activate([
+//            Cancelbutton.centerXAnchor.constraint(equalTo: Class.centerXAnchor, constant: 200),
+//            Cancelbutton.widthAnchor.constraint(equalToConstant: 330),
+//            Cancelbutton.heightAnchor.constraint(equalToConstant: 55),
+//            Cancelbutton.topAnchor.constraint(equalTo: Class.topAnchor, constant: 765),
+//        ])
+//        Cancelbutton.addTarget(self, action: #selector(Back), for: .touchUpInside)
+//    }
+//    @objc func Back() {
+//        let nav = CompletedProjectViewController()
+//        nav.modalPresentationStyle = .fullScreen
+//        self.present(nav, animated: true, completion: nil)
+//    }
+//}
+//
+//#Preview{
+//    Completed_Project_Detail()
+////}
+//import UIKit
+//
+//class Completed_Project_Detail: UIViewController {
+//
+//    // MARK: - Existing Data Properties (unchanged)
+//    var CTArea = UserDefaults.standard.array(forKey: "CompT_Area") as? [Double] ?? []
+//    var CTExpense = UserDefaults.standard.array(forKey: "CompTExpense") as? [Double] ?? []
+//    var CTCeilingCategory = UserDefaults.standard.array(forKey: "CompTCeilingCategory") as? [String] ?? []
+//    var CTHookCategory = UserDefaults.standard.array(forKey: "CompTHookCategory") as? [String] ?? []
+//    var CTBindingCategory = UserDefaults.standard.array(forKey: "CompTBindingCategory") as? [String] ?? []
+//    var CTStartDates = UserDefaults.standard.array(forKey: "CompTStartDates") as? [Date] ?? []
+//    var compDate = UserDefaults.standard.array(forKey: "CompleteDates") as? [Date] ?? []
+//    var CTCustomerName = UserDefaults.standard.array(forKey: "CompT_CustomerName") as? [String] ?? []
+//    var CTCustomerAddress = UserDefaults.standard.array(forKey: "CompT_CustomerAddress") as? [String] ?? []
+//    var CTCustomerPhone = UserDefaults.standard.array(forKey: "CompT_CustomerPhone") as? [String] ?? []
+//    var CTCustomerArea = UserDefaults.standard.array(forKey: "CompT_CustomerArea") as? [String] ?? []
+//
+//    // MARK: - UI Setup
+//    let scrollView: UIScrollView = {
+//        let sv = UIScrollView()
+//        sv.translatesAutoresizingMaskIntoConstraints = false
+//        sv.alwaysBounceVertical = true
+//        return sv
+//    }()
+//
+//    let contentView: UIView = {
+//        let view = UIView()
+//        view.translatesAutoresizingMaskIntoConstraints = false
+//        return view
+//    }()
+//
+//    override func viewDidLoad() {
+//        super.viewDidLoad()
+//        setupUI()
+//        loadProjectData()
+//    }
+//
+//    private func setupUI() {
+//        view.backgroundColor = .white
+//
+//        // Logo Image
+//        let logoImageView = UIImageView()
+//        logoImageView.image = UIImage(named: "Logo")
+//        logoImageView.contentMode = .scaleAspectFit
+//        logoImageView.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(logoImageView)
+//
+//        // Scroll View Setup
+//        view.addSubview(scrollView)
+//        scrollView.addSubview(contentView)
+//
+//        NSLayoutConstraint.activate([
+//            logoImageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -20),
+//            logoImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+//            logoImageView.widthAnchor.constraint(equalToConstant: 100),
+//            logoImageView.heightAnchor.constraint(equalToConstant: 100),
+//
+//            scrollView.topAnchor.constraint(equalTo: logoImageView.bottomAnchor),
+//            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+//            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+//            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+//
+//            contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
+//            contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
+//            contentView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
+//            contentView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor),
+//            contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor)
+//        ])
+//    }
+//
+//    private func loadProjectData() {
+//        let index = 0 // Or use your index logic
+//
+//        // Main Container
+//        let mainView = UIView()
+//        mainView.backgroundColor = .mainTop
+//        mainView.layer.masksToBounds = true
+//        mainView.translatesAutoresizingMaskIntoConstraints = false
+//        contentView.addSubview(mainView)
+//
+//        // Sub Container
+//        let subView = UIView()
+//        subView.backgroundColor = .white
+//        subView.layer.cornerRadius = 30
+//        subView.layer.masksToBounds = true
+//        subView.translatesAutoresizingMaskIntoConstraints = false
+//        contentView.addSubview(subView)
+//
+//        NSLayoutConstraint.activate([
+//            mainView.topAnchor.constraint(equalTo: contentView.topAnchor),
+//            mainView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+//            mainView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+//            mainView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: 50),
+//
+//            subView.topAnchor.constraint(equalTo: mainView.topAnchor, constant: 80),
+//            subView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+//            subView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+//            subView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -100)
+//        ])
+//
+//        // Heading
+//        let heading = createHeadingLabel(text: "Completed Project Detail")
+//        contentView.addSubview(heading)
+//        NSLayoutConstraint.activate([
+//            heading.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 10),
+//            heading.centerXAnchor.constraint(equalTo: contentView.centerXAnchor)
+//        ])
+//
+//        // Customer Name Display
+//        let customerDisplayLabel = UILabel()
+//        customerDisplayLabel.text = index < CTCustomerName.count ? CTCustomerName[index] : "Customer Name"
+//        customerDisplayLabel.textColor = .darkGray
+//        customerDisplayLabel.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+//        customerDisplayLabel.textAlignment = .center
+//        customerDisplayLabel.numberOfLines = 0
+//        customerDisplayLabel.translatesAutoresizingMaskIntoConstraints = false
+//        subView.addSubview(customerDisplayLabel)
+//
+//        NSLayoutConstraint.activate([
+//            customerDisplayLabel.topAnchor.constraint(equalTo: subView.topAnchor, constant: 20),
+//            customerDisplayLabel.leadingAnchor.constraint(equalTo: subView.leadingAnchor, constant: 20),
+//            customerDisplayLabel.trailingAnchor.constraint(equalTo: subView.trailingAnchor, constant: -20),
+//        ])
+//
+//        var previousField: UIView? = customerDisplayLabel
+//        let spacing: CGFloat = 15
+//
+//        func getVal<T>(_ array: [T], _ fallback: T) -> T {
+//            return (index < array.count) ? array[index] : fallback
+//        }
+//
+//        let fields = [
+//            ("Customer Name", getVal(CTCustomerName, "Name")),
+//            ("Customer Address", getVal(CTCustomerAddress, "Address")),
+//            ("Phone Number", getVal(CTCustomerPhone, "03000000000")),
+//            ("Ceiling-Category", getVal(CTCeilingCategory, "Standard")),
+//            ("Hook-Category", getVal(CTHookCategory, "C-Hooks")),
+//            ("Binding-Category", getVal(CTBindingCategory, "Hay")),
+//            ("Start Date", {
+//                let formatter = DateFormatter()
+//                formatter.dateFormat = "dd-MM-yyyy"
+//                return formatter.string(from: getVal(CTStartDates, Date()))
+//            }()),
+//            ("Complete Date", {
+//                let formatter = DateFormatter()
+//                formatter.dateFormat = "dd-MM-yyyy"
+//                return formatter.string(from: getVal(compDate, Date()))
+//            }()),
+//            ("Total Area", "\(getVal(CTArea, 0.0)) ft²"),
+//            ("Total Amount", "\(getVal(CTExpense, 0.0)) Rs.")
+//        ]
+//
+//        for (label, value) in fields {
+//            let field = createTextField(label: label, value: value)
+//            subView.addSubview(field)
+//            positionField(field, below: previousField, in: subView, topConstant: spacing)
+//            previousField = field
+//        }
+//
+//        // Delete Button
+//        let deleteButton = createButton(title: "Delete", color: .red, action: #selector(deleteProject))
+//        subView.addSubview(deleteButton)
+//
+//        NSLayoutConstraint.activate([
+//            deleteButton.centerXAnchor.constraint(equalTo: subView.centerXAnchor),
+//            deleteButton.widthAnchor.constraint(equalToConstant: 130),
+//            deleteButton.heightAnchor.constraint(equalToConstant: 55),
+//            deleteButton.topAnchor.constraint(equalTo: previousField!.bottomAnchor, constant: 30),
+//            deleteButton.bottomAnchor.constraint(equalTo: subView.bottomAnchor, constant: -20)
+//        ])
+//    }
+//
+//    // MARK: - Helper Methods (same as Pending_Project_Detail)
+//    private func createHeadingLabel(text: String) -> UIView {
+//        let containerView = UIView()
+//        containerView.layer.cornerRadius = 15
+//        containerView.backgroundColor = .white
+//        containerView.translatesAutoresizingMaskIntoConstraints = false
+//
+//        let label = UILabel()
+//        label.text = text
+//        label.textColor = .black
+//        label.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+//        label.textAlignment = .center
+//        label.translatesAutoresizingMaskIntoConstraints = false
+//        containerView.addSubview(label)
+//
+//        NSLayoutConstraint.activate([
+//            label.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+//            label.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+//            containerView.heightAnchor.constraint(equalToConstant: 50),
+//            containerView.widthAnchor.constraint(equalToConstant: 180)
+//        ])
+//
+//        return containerView
+//    }
+//
+//    private func createTextField(label: String, value: String) -> UITextField {
+//        let textField = UITextField()
+//        textField.text = value
+//        textField.textColor = .black
+//        textField.backgroundColor = .TextField
+//        textField.layer.cornerRadius = 15
+//        textField.font = UIFont.systemFont(ofSize: 16)
+//        textField.textAlignment = .left
+//        textField.isUserInteractionEnabled = false
+//
+//        let containerView = UIView(frame: CGRect(x: 0, y: -60, width: 220, height: 50))
+//        let labelView = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//        labelView.text = label
+//        labelView.textColor = .darkGray
+//        labelView.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//        containerView.addSubview(labelView)
+//
+//        textField.leftView = containerView
+//        textField.leftViewMode = .always
+//        textField.translatesAutoresizingMaskIntoConstraints = false
+//
+//        return textField
+//    }
+//
+//    private func createButton(title: String, color: UIColor, action: Selector) -> UIButton {
+//        let button = UIButton(type: .system)
+//        button.setTitle(title, for: .normal)
+//        button.setTitleColor(.white, for: .normal)
+//        button.backgroundColor = color
+//        button.layer.cornerRadius = 18
+//        button.titleLabel?.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+//        button.translatesAutoresizingMaskIntoConstraints = false
+//        button.addTarget(self, action: action, for: .touchUpInside)
+//        return button
+//    }
+//
+//    private func positionField(_ field: UIView, below upperView: UIView?, in container: UIView, topConstant: CGFloat) {
+//        NSLayoutConstraint.activate([
+//            field.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 10),
+//            field.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -20),
+//            field.heightAnchor.constraint(equalToConstant: 60)
+//        ])
+//
+//        if let upperView = upperView {
+//            field.topAnchor.constraint(equalTo: upperView.bottomAnchor, constant: topConstant).isActive = true
+//        } else {
+//            field.topAnchor.constraint(equalTo: container.topAnchor, constant: topConstant).isActive = true
+//        }
+//    }
+//
+//    @objc private func deleteProject() {
+//        // Implement your delete logic here
+//    }
+//}
+
+
+
+
+
+
+
+
+
+
+
+//import UIKit
+//
+//var selectedCeilingCategory = UserDefaults.standard.array(forKey: "CeilingCategory") as? [String] ?? []
+//var selectedHookCategory = UserDefaults.standard.array(forKey: "HookCategory") as? [String] ?? []
+//var selectedBindingCategory = UserDefaults.standard.array(forKey: "BindingCategory") as? [String] ?? []
+//var selectedUrgentCategory = UserDefaults.standard.array(forKey: "UrgentCategory") as? [String] ?? []
+//var height: Int = 0
+//var width: Int = 0
+//var Name = UserDefaults.standard.array(forKey: "Name") as? [String] ?? []
+//var Address = UserDefaults.standard.array(forKey: "Address") as? [String] ?? []
+//var Area = UserDefaults.standard.array(forKey: "Area") as? [String] ?? []
+//var Total_Area = UserDefaults.standard.array(forKey: "Total_Area") as? [Double] ?? []
+//var TotalPrice = UserDefaults.standard.array(forKey: "TotalPrice") as? [Double] ?? []
+//var StartDates = UserDefaults.standard.array(forKey: "StartDates") as? [Date] ?? []
+//
+//func saveSelection() {
+//    UserDefaults.standard.set(Total_Area, forKey: "Total_Area")
+//    UserDefaults.standard.set(TotalPrice, forKey: "TotalPrice")
+//    UserDefaults.standard.set(selectedCeilingCategory, forKey: "CeilingCategory")
+//    UserDefaults.standard.set(selectedBindingCategory, forKey: "BindingCategory")
+//    UserDefaults.standard.set(selectedHookCategory, forKey: "HookCategory")
+//    UserDefaults.standard.set(StartDates, forKey: "StartDates")
+//}
+//let txtS = UITextField()
+//let StartDatePicker = UIDatePicker()
+//
+//
+//class AddNew: UIViewController{
+//
+//
+//    var currentCeilingCategory: String? = nil
+//    var currentHookCategory: String? = nil
+//    var currentBindingCategory: String? = nil
+//    var currentStDate: Date?
+//    let calculatedVC = CalculatedResult()
+//    var isUrgentWorkEnabled: Bool = false
+//    var urgentWorkDropdown: UIButton!
+//
+//    class MainContainerView: UIView {
+//
+//        let scrollView = UIScrollView()
+//
+//        func ViewContainer() -> UIView  {
+//            let view  = UIView()
+//            view.backgroundColor = .mainTop
+//            view.layer.masksToBounds = true
+//            return view
+//        }
+//
+//        class AddProjectContainerView: UIView, UITextFieldDelegate {
+//                let CeilingiconImages: [UIImage?] = [
+//                    UIImage(named: "Standard"),
+//                    UIImage(named: "Vaulted"),
+//                    UIImage(named: "Tray"),
+//                    UIImage(named: "Aluminum"),
+//                    UIImage(named: "Cathedral"),
+//                    UIImage(named: "Beam")
+//
+//                ]
+//                let HookiconImages: [UIImage?] = [
+//                    UIImage(named: "C-Hook"),
+//                    UIImage(named: "S-Hook"),
+//                    UIImage(named: "Drop-Cieling-Hook"),
+//                    UIImage(named: "Hooks"),
+//                    UIImage(named: "Screw-in-Hook")
+//                ]
+//                let BindingImage: [UIImage?] = [
+//                    UIImage(named: "Hay"),
+//                    UIImage(named: "Wired")
+//                ]
+//            func SubViewContainer() -> UIView  {
+//                let view  = UIView()
+//                view.backgroundColor = .white
+//                view.layer.cornerRadius = 30
+//                view.layer.masksToBounds = true
+//                return view
+//            }
+//            func createDropdownButton(title: String, options: [String], selectionHandler: @escaping (String) -> Void) -> UIButton {
+//                let button = UIButton(type: .system)
+//                button.setTitle(title, for: .normal)
+//                if #available(iOS 15.0, *) {
+//                    var config = UIButton.Configuration.bordered()
+//                    config.background.cornerRadius = 13
+//                    config.titlePadding = 10
+//                    config.imagePadding = 10
+//                    config.baseBackgroundColor = .TextField
+//                    config.baseForegroundColor = .white
+//                    button.configuration = config
+//                } else {
+//                    button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 150, bottom: 0, right: 10)
+//                }
+//                button.backgroundColor = .TextField
+//                button.layer.cornerRadius = 15
+//                button.setImage(UIImage(systemName: "chevron.down"), for: .normal)
+//                button.configuration?.imagePlacement = .leading
+//                button.configuration?.imagePadding = 20
+//                button.configuration?.baseForegroundColor = .black
+//                button.contentHorizontalAlignment = .trailing
+//                button.frame.size.height = 30
+//                button.setTitleColor(UIColor.black, for: .normal)
+//                button.titleLabel?.font = UIFont.systemFont(ofSize: 16,weight: .ultraLight)
+//                button.contentHorizontalAlignment = .left
+//
+//                var menuItems: [UIAction] = []
+//                for (index, option) in options.enumerated() {
+//                    let iconImage = CeilingiconImages.count > index ? CeilingiconImages[index] : nil
+//                    let action = UIAction(title: option, image: iconImage, handler: { _ in
+//                        button.setTitle(option, for: .normal)
+//                        selectionHandler(option)
+//                    })
+//                    menuItems.append(action)
+//                }
+//                button.menu = UIMenu(title: "Select", children: menuItems)
+//                button.showsMenuAsPrimaryAction = true
+//                return button
+//            }
+//            func HookDropdownButton(title: String, options: [String], selectionHandler: @escaping (String) -> Void) -> UIButton {
+//                let button = UIButton(type: .system)
+//                button.setTitle(title, for: .normal)
+//                if #available(iOS 15.0, *) {
+//                    var config = UIButton.Configuration.bordered()
+//                    config.background.cornerRadius = 13
+//                    config.titlePadding = 10
+//                    config.imagePadding = 10
+//                    config.baseBackgroundColor = .TextField
+//                    config.baseForegroundColor = .white
+//                    button.configuration = config
+//                } else {
+//                    button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 150, bottom: 0, right: 10)
+//                }
+//                button.layer.cornerRadius = 10
+//                button.setImage(UIImage(systemName: "chevron.down"), for: .normal)
+//                button.configuration?.imagePlacement = .leading
+//                button.configuration?.baseForegroundColor = .black
+//                button.configuration?.imagePadding = 20
+//                button.frame.size.height = 30
+//                button.setTitleColor(UIColor.black, for: .normal)
+//                button.titleLabel?.font = UIFont.systemFont(ofSize: 16,weight: .ultraLight)
+//                button.contentHorizontalAlignment = .left
+//
+//                var menuItems: [UIAction] = []
+//                for (index, option) in options.enumerated() {
+//                    let iconImage = HookiconImages.count > index ? HookiconImages[index] : nil
+//                    let action = UIAction(title: option, image: iconImage, handler: { _ in
+//                        button.setTitle(option, for: .normal)
+//                        selectionHandler(option)
+//                    })
+//                    menuItems.append(action)
+//                }
+//                button.menu = UIMenu(title: "Select", children: menuItems)
+//                button.showsMenuAsPrimaryAction = true
+//                return button
+//            }
+//            func BindingDropdownButton(title: String, options: [String], selectionHandler: @escaping (String) -> Void) -> UIButton {
+//                let button = UIButton(type: .system)
+//                button.setTitle(title, for: .normal)
+//                if #available(iOS 15.0, *) {
+//                    var config = UIButton.Configuration.bordered()
+//                    config.background.cornerRadius = 13
+//                    config.titlePadding = 10
+//                    config.imagePadding = 10
+//                    config.baseBackgroundColor = .TextField
+//                    config.baseForegroundColor = .white
+//                    button.configuration = config
+//                } else {
+//                    button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 150, bottom: 0, right: 10)
+//                }
+//                button.backgroundColor = .TextField
+//                button.layer.cornerRadius = 10
+//                button.setImage(UIImage(systemName: "chevron.down"), for: .normal)
+//                button.configuration?.imagePlacement = .leading
+//                button.configuration?.baseForegroundColor = .black
+//                button.configuration?.imagePadding = 20
+//                button.frame.size.height = 30
+//                button.setTitleColor(UIColor.black, for: .normal)
+//                button.titleLabel?.font = UIFont.systemFont(ofSize: 16,weight: .ultraLight)
+//                button.contentHorizontalAlignment = .left
+//                var menuItems: [UIAction] = []
+//                for (index, option) in options.enumerated() {
+//                    let iconImage = BindingImage.count > index ? BindingImage[index] : nil
+//                    let action = UIAction(title: option, image: iconImage, handler: { _ in
+//                        button.setTitle(option, for: .normal)
+//                        selectionHandler(option)
+//                    })
+//                    menuItems.append(action)
+//                }
+//                button.menu = UIMenu(title: "Select", children: menuItems)
+//                button.showsMenuAsPrimaryAction = true
+//                return button
+//            }
+//            func UrgentWorkDropdownButton(title: String, options: [String], selectionHandler: @escaping (String) -> Void) -> UIButton {
+//                let button = UIButton(type: .system)
+//                button.setTitle(title, for: .normal)
+//                if #available(iOS 15.0, *) {
+//                    var config = UIButton.Configuration.bordered()
+//                    config.background.cornerRadius = 13
+//                    config.titlePadding = 10
+//                    config.imagePadding = 10
+//                    config.baseBackgroundColor = .TextField
+//                    config.baseForegroundColor = .white
+//                    button.configuration = config
+//                } else {
+//                    button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 150, bottom: 0, right: 10)
+//                }
+//                button.layer.cornerRadius = 10
+//                button.setImage(UIImage(systemName: "chevron.down"), for: .normal)
+//                button.configuration?.imagePlacement = .leading
+//                button.configuration?.baseForegroundColor = .black
+//                button.configuration?.imagePadding = 20
+//                button.frame.size.height = 30
+//                button.setTitleColor(UIColor.black, for: .normal)
+//                button.titleLabel?.font = UIFont.systemFont(ofSize: 16,weight: .ultraLight)
+//                button.contentHorizontalAlignment = .left
+//
+//                var menuItems: [UIAction] = []
+//                for (index, option) in options.enumerated() {
+//                    let iconImage = HookiconImages.count > index ? HookiconImages[index] : nil
+//                    let action = UIAction(title: option, image: iconImage, handler: { _ in
+//                        button.setTitle(option, for: .normal)
+//                        selectionHandler(option)
+//                    })
+//                    menuItems.append(action)
+//                }
+//                button.menu = UIMenu(title: "Select", children: menuItems)
+//                button.showsMenuAsPrimaryAction = true
+//                return button
+//            }
+//             func Start_Date() -> UITextField {
+//                 txtS.placeholder = "Select a Date"
+//                 txtS.textColor = .black
+//                 txtS.backgroundColor = .TextField
+//                 txtS.layer.cornerRadius = 15
+//                 txtS.font = UIFont.systemFont(ofSize: 16)
+//                 txtS.textAlignment = .left
+//                 txtS.isUserInteractionEnabled = true
+//
+//                 let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//                 let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                 label.text = "Start Date"
+//                 label.textColor = .darkGray
+//                 label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                 containerView.addSubview(label)
+//                 txtS.leftView = containerView
+//                 txtS.leftViewMode = .always
+//
+//                 return txtS
+//             }
+//            func WidthTextField() -> UITextField {
+//                let txt = UITextField()
+//                txt.placeholder = "Enter Width in ft "
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 15
+//                txt.frame.size.height = 50
+//                txt.keyboardType = .decimalPad
+//                txt.delegate = self
+//                let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: txt.frame.height))
+//                txt.leftView = paddingView
+//                txt.leftViewMode = .always
+//                txt.addTarget(self, action: #selector((textFieldDidEndEditing)), for: .editingChanged)
+//                return txt
+//            }
+//
+//            func textFieldDidEndEditing(_ textField: UITextField) {
+//                width = Int(textField.text ?? "") ?? 0
+//            }
+//
+//           func NameTextField() -> UITextField {
+//               let txt = UITextField()
+//               txt.placeholder = "Enter Full Name "
+//               txt.textColor = .black
+//               txt.backgroundColor = .TextField
+//               txt.layer.cornerRadius = 15
+//               txt.frame.size.height = 50
+//               txt.keyboardType = .default
+//               txt.autocapitalizationType = .words
+//               txt.delegate = self
+//               txt.autocorrectionType = .no
+//               let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: txt.frame.height))
+//               txt.leftView = paddingView
+//               txt.leftViewMode = .always
+////               txt.addTarget(self, action: #selector(nameTextFieldDidEndEditing(_:)), for: .editingDidEnd)
+////               txt.addTarget(self, action: #selector((NtextFieldDidEndEditing)), for: .editingChanged)
+//               return txt
+//           }
+//
+////            @objc func nameTextFieldDidEndEditing(_ textField: UITextField) {
+////                let name = textField.text ?? ""
+//////                print("User entered name: \(name)")
+////            }
+//
+//            func AddressTextField() -> UITextField {
+//                let txt = UITextField()
+//                txt.placeholder = "Enter Your Complete Address "
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 15
+//                txt.frame.size.height = 50
+//                txt.keyboardType = .decimalPad
+//                txt.delegate = self
+//                let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: txt.frame.height))
+//                txt.leftView = paddingView
+//                txt.leftViewMode = .always
+////                txt.addTarget(self, action: #selector((textFieldDidEndEditing)), for: .editingChanged)
+//                return txt
+//            }
+//
+//            func AreaTextField() -> UITextField {
+//                let txt = UITextField()
+//                txt.placeholder = "Enter Your Area "
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 15
+//                txt.frame.size.height = 50
+//                txt.keyboardType = .decimalPad
+//                txt.delegate = self
+//                let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: txt.frame.height))
+//                txt.leftView = paddingView
+//                txt.leftViewMode = .always
+////                txt.addTarget(self, action: #selector((textFieldDidEndEditing)), for: .editingChanged)
+//                return txt
+//            }
+//
+//
+//            func HeightTextField() -> UITextField {
+//                let txt = UITextField()
+//                txt.placeholder = "Enter Height in ft"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 15
+//                txt.frame.size.height = 50
+//                txt.keyboardType = .decimalPad
+//                txt.delegate = self
+//                let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: txt.frame.height))
+//                txt.leftView = paddingView
+//                txt.leftViewMode = .always
+//                txt.addTarget(self, action: #selector((HtextFieldDidEndEditing)), for: .editingChanged)
+//                return txt
+//            }
+//
+//            @objc func HtextFieldDidEndEditing(_ textField: UITextField) {
+//                height = Int(textField.text ?? "") ?? 0
+//            }
+//
+//            func Heading(ProjectName: String) -> UIView {
+//                let containerView = UIView()
+//                containerView.layer.cornerRadius = 15
+//                containerView.backgroundColor = .white
+//                containerView.translatesAutoresizingMaskIntoConstraints = false
+//                let headtext = UILabel()
+//                headtext.text = " \(ProjectName)"
+//                headtext.textColor = .black
+//                headtext.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+//                headtext.textAlignment = .center
+//                headtext.translatesAutoresizingMaskIntoConstraints = false
+//                containerView.addSubview(headtext)
+//
+//                UIKit.NSLayoutConstraint.activate([
+//                    headtext.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+//                    headtext.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+//                    containerView.heightAnchor.constraint(equalToConstant: 50),
+//                    containerView.widthAnchor.constraint(equalToConstant: 200)
+//                ])
+//                return containerView
+//            }
+//
+//            func Submit() -> UIButton {
+//                let button = UIButton(type: .system)
+//                button.setTitle("Submit", for: .normal)
+//                button.setTitleColor(.white, for: .normal)
+//                button.backgroundColor = .AddButton
+//                button.layer.cornerRadius = 18
+//                button.titleLabel?.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+//                button.translatesAutoresizingMaskIntoConstraints = false
+//                return button
+//            }
+//            func Cancel() -> UIButton {
+//                let button = UIButton(type: .system)
+//                button.setTitle("Cancel", for: .normal)
+//                button.setTitleColor(.white, for: .normal)
+//                button.backgroundColor = .AddButton
+//                button.layer.cornerRadius = 18
+//                button.titleLabel?.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+//                button.translatesAutoresizingMaskIntoConstraints = false
+//                return button
+//            }
+//        }
+//    }
+//
+//    func ResetValue(){
+//        selectedHookCategory.removeAll()
+//        selectedBindingCategory.removeAll()
+//        selectedCeilingCategory.removeAll()
+//        Total_Area.removeAll()
+//        TotalPrice.removeAll()
+//        StartDates.removeAll()
+//        CompTsaveSelection()
+//        saveSelection()
+//    }
+//
+//    override func viewDidLoad() {
+//        super.viewDidLoad()
+//
+//
+//        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
+//        view.addGestureRecognizer(tapGesture)
+//
+//        view.backgroundColor = .white
+//        let logoImageView = UIImageView()
+//        logoImageView.image = UIImage(named: "Logo")
+//        logoImageView.contentMode = .scaleAspectFit
+//        logoImageView.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(logoImageView)
+//
+//        let MainClass = MainContainerView()
+//        MainClass.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(MainClass)
+//
+////        let ScrollView = UIScrollView()
+////        MainClass.addSubview(ScrollView)
+////        ScrollView.translatesAutoresizingMaskIntoConstraints = false
+////        ScrollView.alwaysBounceVertical = true
+////        NSLayoutConstraint.activate([
+////            ScrollView.topAnchor.constraint(equalTo: pageName.bottomAnchor, constant: 0),
+////            ScrollView.leftAnchor.constraint(equalTo: MainClass.leftAnchor),
+////            ScrollView.rightAnchor.constraint(equalTo: MainClass.rightAnchor),
+////            ScrollView.bottomAnchor.constraint(equalTo: MainClass.bottomAnchor),
+////            ScrollView.heightAnchor.constraint(equalTo: MainClass.heightAnchor)
+////        ])
+//
+//        let Class = MainContainerView.AddProjectContainerView()
+//        Class.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(Class)
+//
+//
+//        let View = MainClass.ViewContainer()
+//        view.addSubview(View)
+//        View.translatesAutoresizingMaskIntoConstraints = false
+//
+//        UIKit.NSLayoutConstraint.activate([
+//            View.leftAnchor.constraint(equalTo: view.leftAnchor),
+//            View.rightAnchor.constraint(equalTo: view.rightAnchor),
+//            View.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+//            View.heightAnchor.constraint(equalTo: view.heightAnchor, multiplier: 0.837)
+//        ])
+//
+//        let SubView = Class.SubViewContainer()
+//        view.addSubview(SubView)
+//        SubView.translatesAutoresizingMaskIntoConstraints = false
+//
+//        UIKit.NSLayoutConstraint.activate([
+//            SubView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 16.5),
+//            SubView.rightAnchor.constraint(equalTo: view.rightAnchor),
+//            SubView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: 180),
+//            SubView.heightAnchor.constraint(equalTo: view.heightAnchor, multiplier: 0.95),
+//            SubView.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: 0.92)
+//        ])
+//
+//        UIKit.NSLayoutConstraint.activate([
+//            logoImageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -20),
+//            logoImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+//            logoImageView.widthAnchor.constraint(equalToConstant: 100),
+//            logoImageView.heightAnchor.constraint(equalToConstant: 100)
+//        ])
+//
+//
+//        let dropDown = Class.createDropdownButton(title: "Select Ceiling Category", options: ["Standard", "Vaulted", "Tray", "Aluminum", "Cathedral", "Beam"]) { selectedOption in
+//            self.currentCeilingCategory = selectedOption
+//        }
+//        view.addSubview(dropDown)
+//        dropDown.frame = CGRect(x: 36, y: 330, width: 330, height: 60)
+//
+//        let HookdropDown = Class.HookDropdownButton(title: "Select Hook-Type", options: ["C-Hooks", "S-Hooks", "Drop-Ceiling", "Hooks", "Screw-in-Hooks"]) { selectedOption in            self.currentHookCategory = selectedOption
+//        }
+//        view.addSubview(HookdropDown)
+//        HookdropDown.frame = CGRect(x: 36, y: 407, width: 330, height: 60)
+//
+//        let BindingdropDown = Class.BindingDropdownButton(title: "Select Binding-Type", options: ["Hay", "Copper-Wire"]) { selectedOption in
+//            self.currentBindingCategory = selectedOption
+//        }
+//
+//        view.addSubview(BindingdropDown)
+//        BindingdropDown.frame = CGRect(x: 36, y: 485, width: 330, height: 60)
+//
+//        let urgentSwitch = UISwitch()
+//        urgentSwitch.isOn = false
+//        urgentSwitch.addTarget(self, action: #selector(toggleUrgentWork(_:)), for: .valueChanged)
+//
+//        let urgentLabel = UILabel()
+//        urgentLabel.text = "Enable Urgent Work"
+//        urgentLabel.textColor = .black
+//        urgentLabel.font = UIFont.systemFont(ofSize: 16)
+//
+//        let urgentStack = UIStackView(arrangedSubviews: [urgentLabel, urgentSwitch])
+//        urgentStack.axis = .horizontal
+//        urgentStack.spacing = 10
+//        urgentStack.alignment = .center
+//
+//        view.addSubview(urgentStack)
+//        urgentStack.translatesAutoresizingMaskIntoConstraints = false
+//        NSLayoutConstraint.activate([
+//            urgentStack.topAnchor.constraint(equalTo: BindingdropDown.bottomAnchor, constant: 20),
+//            urgentStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 36)
+//        ])
+//        let UrgentWork = Class.UrgentWorkDropdownButton(title: "Select Urgent-Category", options: ["3 Days (+20%)", "5 Days (+15%)", "7 Days (+10%)"]) { selectedOption in            /*self.currentHookCategory = selectedOption*/
+//        }
+//
+//        UrgentWork.isEnabled = false
+//        UrgentWork.alpha = 0.5 // visually show it's disabled
+//        view.addSubview(UrgentWork)
+//        UrgentWork.frame = CGRect(x: 36, y: 590, width: 330, height: 60)
+//
+//
+////        view.addSubview(UrgentWork)
+////        UrgentWork.frame = CGRect(x: 36, y: 590, width: 330, height: 60)
+//
+//        StartDatePicker.datePickerMode = .date
+//        StartDatePicker.preferredDatePickerStyle = .inline
+//        StartDatePicker.addTarget(self, action: #selector(dateChanged(_:)), for: .valueChanged)
+//
+//        txtS.inputView = StartDatePicker
+//        txtS.delegate = self
+//
+//        let formatter = DateFormatter()
+//        formatter.dateFormat = "dd-MM-yyyy"
+//        formatter.dateStyle = .medium
+//        txtS.text = formatter.string(from: Date())
+//        calculatedVC.StDate = Date()
+//
+//
+//        let NameTextField = Class.NameTextField()
+//        NameTextField.frame = CGRect(x: 36, y: 250, width: 330, height: 60)
+////        NameTextField.addTarget(self, action: #selector(nameTextFieldDidEndEditing(_:)), for: .editingDidEnd)
+//        view.addSubview(NameTextField)
+//        let dateTextField = Class.Start_Date()
+//        dateTextField.frame = CGRect(x: 36, y: 670, width: 330, height: 60)
+//        view.addSubview(dateTextField)
+//        let widthTextField = Class.WidthTextField()
+//        widthTextField.delegate = self
+//        widthTextField.frame = CGRect(x: 20, y: 525, width: 330, height: 60)
+//        SubView.addSubview(widthTextField)
+//        let heightTextField = Class.HeightTextField()
+//        heightTextField.delegate = self
+//        heightTextField.frame = CGRect(x: 20, y: 605, width: 330, height: 60)
+//        SubView.addSubview(heightTextField)
+//        let AddressTextField = Class.AddressTextField()
+////        AddressTextField.delegate = self
+//        AddressTextField.frame = CGRect(x: 20, y: 680, width: 330, height: 60)
+//        SubView.addSubview(AddressTextField)
+//        let AreaTextField = Class.HeightTextField()
+////        AreaTextField.delegate = self
+//        AreaTextField.frame = CGRect(x: 20, y: 760, width: 330, height: 60)
+//        SubView.addSubview(AreaTextField)
+//
+//
+//        let pageName = Class.Heading(ProjectName: "Add Ceiling Details")
+//        view.addSubview(pageName)
+//        NSLayoutConstraint.activate([
+//            pageName.centerXAnchor.constraint(equalTo: view.centerXAnchor, constant: -85),
+////            pageName.centerYAnchor.constraint(equalTo: view.centerYAnchor, constant: -255),
+//            pageName.topAnchor.constraint(equalTo: view.topAnchor, constant: 160)
+//        ])
+//
+//        let Submitbutton = Class.Submit()
+//        SubView.addSubview(Submitbutton)
+//        NSLayoutConstraint.activate([
+//            Submitbutton.centerXAnchor.constraint(equalTo: SubView.centerXAnchor, constant: -100),
+//            Submitbutton.widthAnchor.constraint(equalToConstant: 130),
+//            Submitbutton.heightAnchor.constraint(equalToConstant: 55),
+//            Submitbutton.topAnchor.constraint(equalTo: Class.topAnchor, constant: 940),
+//            Submitbutton.bottomAnchor.constraint(equalTo: Class.bottomAnchor, constant: -230),
+//        ])
+//        let Cancelbutton = Class.Cancel()
+//        SubView.addSubview(Cancelbutton)
+//        NSLayoutConstraint.activate([
+//            Cancelbutton.centerXAnchor.constraint(equalTo: SubView.centerXAnchor, constant: 100),
+//            Cancelbutton.widthAnchor.constraint(equalToConstant: 130),
+//            Cancelbutton.heightAnchor.constraint(equalToConstant: 55),
+//            Cancelbutton.topAnchor.constraint(equalTo: Class.topAnchor, constant: 940),
+//            Cancelbutton.bottomAnchor.constraint(equalTo: Class.bottomAnchor, constant: -230),
+//        ])
+//        Submitbutton.addTarget(self, action: #selector(Calculation), for: .touchUpInside)
+//        Cancelbutton.addTarget(self, action: #selector(Home), for: .touchUpInside)
+//    }
+//
+//    @objc func toggleUrgentWork(_ sender: UISwitch) {
+//        isUrgentWorkEnabled = sender.isOn
+////        UrgentWork.isEnabled = isUrgentWorkEnabled
+////        UrgentWork.alpha = isUrgentWorkEnabled ? 1.0 : 0.5
+//    }
+//
+//    @objc func handleTap(){
+//        self.view.endEditing(true)
+//    }
+//
+//    @objc func Calculation() {
+//        guard let ceiling = currentCeilingCategory,
+//              let hook = currentHookCategory,
+//              let binding = currentBindingCategory,
+//              width > 0,
+//              height > 0 else {
+//            showAlert(message: "Please fill in all required fields before submitting.")
+//            return
+//        }
+//        calculatedVC.ceiling1 = ceiling
+//        calculatedVC.binding1 = binding
+//        calculatedVC.hook1 = hook
+//
+//        calculatedVC.modalPresentationStyle = .fullScreen
+//        self.present(calculatedVC, animated: false, completion: nil)
+//    }
+//    func showAlert(message: String){
+//        let alert = UIAlertController(title: "Missing Information", message: message, preferredStyle: .alert)
+//        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+//        present(alert, animated: false, completion: nil)
+//    }
+//
+//    @objc func Home() {
+//        let alertController = UIAlertController(title: "Discard Project", message: "Are You sure you want to Exit?", preferredStyle: .alert)
+//        let yesAction = UIAlertAction(title: "Yes", style: .destructive){ _ in
+//            let Hnav = HomePage()
+//            Hnav.modalPresentationStyle = .fullScreen
+//            self.present(Hnav, animated: false, completion: nil)
+//        }
+//        let noAction = UIAlertAction(title: "No", style: .cancel, handler: nil)
+//        alertController.addAction(yesAction)
+//        alertController.addAction(noAction)
+//
+//        present(alertController, animated: false)
+//    }
+//    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+//       let allowedCharacters = CharacterSet.decimalDigits
+//       let characterSet = CharacterSet(charactersIn: string)
+//       return allowedCharacters.isSuperset(of: characterSet)
+//   }
+//    @objc func dateChanged(_ sender: UIDatePicker) {
+//        DatePicker.isHidden = false
+//        let selectedDate = sender.date
+//        calculatedVC.StDate = selectedDate
+//        let formatter = DateFormatter()
+//        formatter.dateFormat = "dd-MM-yyyy"
+//        formatter.dateStyle = .medium
+//        txtS.text = formatter.string(from: sender.date)
+//        view.endEditing(true)
+//    }
+//}
+//extension AddNew: UITextFieldDelegate {
+//    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+//        if textField == txtS && textField.text?.isEmpty == true {
+//            txtS.placeholder = "Select Date"
+//        }
+//        return true;
+//    }
+//}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//import UIKit
+//
+//// Global variables (should be moved to a proper data model)
+//var selectedCeilingCategory = UserDefaults.standard.array(forKey: "CeilingCategory") as? [String] ?? []
+//var selectedHookCategory = UserDefaults.standard.array(forKey: "HookCategory") as? [String] ?? []
+//var selectedBindingCategory = UserDefaults.standard.array(forKey: "BindingCategory") as? [String] ?? []
+//var height: Int = 0
+//var width: Int = 0
+//var Total_Area = UserDefaults.standard.array(forKey: "Total_Area") as? [Double] ?? []
+//var TotalPrice = UserDefaults.standard.array(forKey: "TotalPrice") as? [Double] ?? []
+//var StartDates = UserDefaults.standard.array(forKey: "StartDates") as? [Date] ?? []
+//var CustomerNames = UserDefaults.standard.array(forKey: "CustomerNames") as? [String] ?? []
+//var CustomerPhones = UserDefaults.standard.array(forKey: "CustomerPhones") as? [String] ?? []
+//var CustomerAddresses = UserDefaults.standard.array(forKey: "CustomerAddresses") as? [String] ?? []
+//var UrgentFlags = UserDefaults.standard.array(forKey: "UrgentFlags") as? [Bool] ?? []
+//var UrgentPlans = UserDefaults.standard.array(forKey: "UrgentPlans") as? [String] ?? []
+//
+//func saveSelection() {
+//    UserDefaults.standard.set(Total_Area, forKey: "Total_Area")
+//    UserDefaults.standard.set(TotalPrice, forKey: "TotalPrice")
+//    UserDefaults.standard.set(selectedCeilingCategory, forKey: "CeilingCategory")
+//    UserDefaults.standard.set(selectedBindingCategory, forKey: "BindingCategory")
+//    UserDefaults.standard.set(selectedHookCategory, forKey: "HookCategory")
+//    UserDefaults.standard.set(StartDates, forKey: "StartDates")
+//    UserDefaults.standard.set(CustomerNames, forKey: "CustomerNames")
+//    UserDefaults.standard.set(CustomerPhones, forKey: "CustomerPhones")
+//    UserDefaults.standard.set(CustomerAddresses, forKey: "CustomerAddresses")
+//    UserDefaults.standard.set(UrgentFlags, forKey: "UrgentFlags")
+//    UserDefaults.standard.set(UrgentPlans, forKey: "UrgentPlans")
+//}
+//
+//class AddNew: UIViewController {
+//
+//    // MARK: - Properties
+//    var currentCeilingCategory: String? = nil
+//    var currentHookCategory: String? = nil
+//    var currentBindingCategory: String? = nil
+//    var currentStDate: Date?
+//    var isUrgent = false
+//    var urgentPlan: String?
+//    let calculatedVC = CalculatedResult()
+//
+//    // UI Components
+//    let customerNameTextField = UITextField()
+//    let phoneNumberTextField = UITextField()
+//    let addressTextField = UITextField()
+//    let areaTextField = UITextField()
+//    let widthTextField = UITextField()
+//    let heightTextField = UITextField()
+//
+//    let urgentCheckbox = UIButton()
+//    let urgentPlanDropdown = UIButton()
+//    let urgentPlanContainer = UIView()
+//    let txtS = UITextField()
+//    let StartDatePicker = UIDatePicker()
+//    let imagePreviewView = UIImageView()
+//    let previewContainer = UIView()
+//
+//    // Urgent Plan Options
+//    let urgentPlans = [
+//        "3 Days (+20%)",
+//        "5 Days (+15%)",
+//        "7 Days (+10%)"
+//    ]
+//
+//    // MARK: - View Lifecycle
+//    override func viewDidLoad() {
+//        super.viewDidLoad()
+//        setupUI()
+//        setupGestureRecognizers()
+//        setupDatePicker()
+//    }
+//
+//    // MARK: - UI Setup
+//    private func setupUI() {
+//        view.backgroundColor = .white
+//        setupLogo()
+//        setupMainContainer()
+//        setupCustomerInfoSection()
+//        setupCeilingDetailsSection()
+//        setupUrgentWorkSection()
+//        setupActionButtons()
+//    }
+//
+//    private func setupLogo() {
+//        let logoImageView = UIImageView()
+//        logoImageView.image = UIImage(named: "Logo")
+//        logoImageView.contentMode = .scaleAspectFit
+//        logoImageView.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(logoImageView)
+//
+//        NSLayoutConstraint.activate([
+//            logoImageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -20),
+//            logoImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+//            logoImageView.widthAnchor.constraint(equalToConstant: 100),
+//            logoImageView.heightAnchor.constraint(equalToConstant: 100)
+//        ])
+//    }
+//
+//    private func setupMainContainer() {
+//        let mainContainer = UIView()
+//        mainContainer.backgroundColor = .mainTop
+//        mainContainer.layer.masksToBounds = true
+//        mainContainer.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(mainContainer)
+//
+//        NSLayoutConstraint.activate([
+//            mainContainer.leftAnchor.constraint(equalTo: view.leftAnchor),
+//            mainContainer.rightAnchor.constraint(equalTo: view.rightAnchor),
+//            mainContainer.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+//            mainContainer.heightAnchor.constraint(equalTo: view.heightAnchor, multiplier: 0.837)
+//        ])
+//
+//        let subContainer = UIView()
+//        subContainer.backgroundColor = .white
+//        subContainer.layer.cornerRadius = 30
+//        subContainer.layer.masksToBounds = true
+//        subContainer.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(subContainer)
+//
+//        NSLayoutConstraint.activate([
+//            subContainer.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 16.5),
+//            subContainer.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -16.5),
+//            subContainer.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -70),
+//            subContainer.heightAnchor.constraint(equalTo: view.heightAnchor, multiplier: 0.67)
+//        ])
+//    }
+//
+//    private func setupCustomerInfoSection() {
+//        let container = UIView()
+//        container.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(container)
+//
+//        // Customer Name
+//        customerNameTextField.placeholder = "Customer Name"
+//        customerNameTextField.borderStyle = .roundedRect
+//        customerNameTextField.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(customerNameTextField)
+//
+//        // Phone Number
+//        phoneNumberTextField.placeholder = "Phone Number"
+//        phoneNumberTextField.borderStyle = .roundedRect
+//        phoneNumberTextField.keyboardType = .phonePad
+//        phoneNumberTextField.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(phoneNumberTextField)
+//
+//        // Address
+//        addressTextField.placeholder = "Address"
+//        addressTextField.borderStyle = .roundedRect
+//        addressTextField.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(addressTextField)
+//
+//        // Area
+//        areaTextField.placeholder = "Area"
+//        areaTextField.borderStyle = .roundedRect
+//        areaTextField.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(areaTextField)
+//
+//        NSLayoutConstraint.activate([
+//            container.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 100),
+//            container.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+//            container.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+//
+//            customerNameTextField.topAnchor.constraint(equalTo: container.topAnchor),
+//            customerNameTextField.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            customerNameTextField.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            customerNameTextField.heightAnchor.constraint(equalToConstant: 50),
+//
+//            phoneNumberTextField.topAnchor.constraint(equalTo: customerNameTextField.bottomAnchor, constant: 10),
+//            phoneNumberTextField.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            phoneNumberTextField.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            phoneNumberTextField.heightAnchor.constraint(equalToConstant: 50),
+//
+//            addressTextField.topAnchor.constraint(equalTo: phoneNumberTextField.bottomAnchor, constant: 10),
+//            addressTextField.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            addressTextField.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            addressTextField.heightAnchor.constraint(equalToConstant: 50),
+//
+//            areaTextField.topAnchor.constraint(equalTo: addressTextField.bottomAnchor, constant: 10),
+//            areaTextField.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            areaTextField.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            areaTextField.heightAnchor.constraint(equalToConstant: 50),
+//            areaTextField.bottomAnchor.constraint(equalTo: container.bottomAnchor)
+//        ])
+//    }
+//
+//    private func setupCeilingDetailsSection() {
+//        let container = UIView()
+//        container.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(container)
+//
+//        // Ceiling Dropdown
+//        let ceilingButton = createDropdownButton(title: "Select Ceiling Category",
+//                                               options: ["Standard", "Vaulted", "Tray", "Aluminum", "Cathedral", "Beam"],
+//                                               images: [
+//                                                   UIImage(named: "Standard"),
+//                                                   UIImage(named: "Vaulted"),
+//                                                   UIImage(named: "Tray"),
+//                                                   UIImage(named: "Aluminum"),
+//                                                   UIImage(named: "Cathedral"),
+//                                                   UIImage(named: "Beam")
+//                                               ]) { selectedOption in
+//            self.currentCeilingCategory = selectedOption
+//        }
+//        container.addSubview(ceilingButton)
+//
+//        // Hook Dropdown
+//        let hookButton = createDropdownButton(title: "Select Hook-Type",
+//                                            options: ["C-Hooks", "S-Hooks", "Drop-Ceiling", "Hooks", "Screw-in-Hooks"],
+//                                            images: [
+//                                                UIImage(named: "C-Hook"),
+//                                                UIImage(named: "S-Hook"),
+//                                                UIImage(named: "Drop-Cieling-Hook"),
+//                                                UIImage(named: "Hooks"),
+//                                                UIImage(named: "Screw-in-Hook")
+//                                            ]) { selectedOption in
+//            self.currentHookCategory = selectedOption
+//        }
+//        container.addSubview(hookButton)
+//
+//        // Binding Dropdown
+//        let bindingButton = createDropdownButton(title: "Select Binding-Type",
+//                                               options: ["Hay", "Copper-Wire"],
+//                                               images: [
+//                                                   UIImage(named: "Hay"),
+//                                                   UIImage(named: "Wired")
+//                                               ]) { selectedOption in
+//            self.currentBindingCategory = selectedOption
+//        }
+//        container.addSubview(bindingButton)
+//
+//        // Start Date
+//        setupDateTextField(container: container)
+//
+//        // Width TextField
+//        widthTextField.placeholder = "Enter Width in ft"
+//        widthTextField.borderStyle = .roundedRect
+//        widthTextField.keyboardType = .decimalPad
+//        widthTextField.addTarget(self, action: #selector(widthTextFieldDidChange(_:)), for: .editingChanged)
+//        widthTextField.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(widthTextField)
+//
+//        // Height TextField
+//        heightTextField.placeholder = "Enter Height in ft"
+//        heightTextField.borderStyle = .roundedRect
+//        heightTextField.keyboardType = .decimalPad
+//        heightTextField.addTarget(self, action: #selector(heightTextFieldDidChange(_:)), for: .editingChanged)
+//        heightTextField.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(heightTextField)
+//
+//        // Constraints
+//        NSLayoutConstraint.activate([
+//            container.topAnchor.constraint(equalTo: areaTextField.bottomAnchor, constant: 20),
+//            container.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+//            container.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+//
+//            ceilingButton.topAnchor.constraint(equalTo: container.topAnchor),
+//            ceilingButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            ceilingButton.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            ceilingButton.heightAnchor.constraint(equalToConstant: 60),
+//
+//            hookButton.topAnchor.constraint(equalTo: ceilingButton.bottomAnchor, constant: 15),
+//            hookButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            hookButton.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            hookButton.heightAnchor.constraint(equalToConstant: 60),
+//
+//            bindingButton.topAnchor.constraint(equalTo: hookButton.bottomAnchor, constant: 15),
+//            bindingButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            bindingButton.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            bindingButton.heightAnchor.constraint(equalToConstant: 60),
+//
+//            txtS.topAnchor.constraint(equalTo: bindingButton.bottomAnchor, constant: 15),
+//            txtS.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            txtS.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            txtS.heightAnchor.constraint(equalToConstant: 60),
+//
+//            widthTextField.topAnchor.constraint(equalTo: txtS.bottomAnchor, constant: 15),
+//            widthTextField.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            widthTextField.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            widthTextField.heightAnchor.constraint(equalToConstant: 60),
+//
+//            heightTextField.topAnchor.constraint(equalTo: widthTextField.bottomAnchor, constant: 15),
+//            heightTextField.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            heightTextField.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            heightTextField.heightAnchor.constraint(equalToConstant: 60),
+//            heightTextField.bottomAnchor.constraint(equalTo: container.bottomAnchor)
+//        ])
+//    }
+//
+//    private func setupUrgentWorkSection() {
+//        let container = UIView()
+//        container.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(container)
+//
+//        // Urgent Checkbox
+//        urgentCheckbox.setImage(UIImage(systemName: "square"), for: .normal)
+//        urgentCheckbox.setImage(UIImage(systemName: "checkmark.square.fill"), for: .selected)
+//        urgentCheckbox.tintColor = .systemRed
+//        urgentCheckbox.setTitle(" Urgent Work", for: .normal)
+//        urgentCheckbox.setTitleColor(.darkText, for: .normal)
+//        urgentCheckbox.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .medium)
+//        urgentCheckbox.addTarget(self, action: #selector(toggleUrgentWork), for: .touchUpInside)
+//        urgentCheckbox.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(urgentCheckbox)
+//
+//        // Urgent Plan Dropdown (initially hidden)
+//        urgentPlanContainer.isHidden = true
+//        urgentPlanContainer.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(urgentPlanContainer)
+//
+//        urgentPlanDropdown.setTitle("Select Urgent Plan", for: .normal)
+//        urgentPlanDropdown.setTitleColor(.black, for: .normal)
+//        urgentPlanDropdown.backgroundColor = .TextField
+//        urgentPlanDropdown.layer.cornerRadius = 15
+//        urgentPlanDropdown.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .regular)
+//        urgentPlanDropdown.contentHorizontalAlignment = .left
+//
+//        // Use UIButtonConfiguration for iOS 15+ instead of titleEdgeInsets
+//        if #available(iOS 15.0, *) {
+//            var config = UIButton.Configuration.plain()
+//            config.titlePadding = 10
+//            config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 15, bottom: 0, trailing: 0)
+//            urgentPlanDropdown.configuration = config
+//        } else {
+//            urgentPlanDropdown.titleEdgeInsets = UIEdgeInsets(top: 0, left: 15, bottom: 0, right: 0)
+//        }
+//
+//        urgentPlanDropdown.translatesAutoresizingMaskIntoConstraints = false
+//
+//        var menuItems: [UIAction] = []
+//        for plan in urgentPlans {
+//            let action = UIAction(title: plan, handler: { _ in
+//                self.urgentPlanDropdown.setTitle(plan, for: .normal)
+//                self.urgentPlan = plan
+//            })
+//            menuItems.append(action)
+//        }
+//
+//        urgentPlanDropdown.menu = UIMenu(title: "Select Urgent Plan", children: menuItems)
+//        urgentPlanDropdown.showsMenuAsPrimaryAction = true
+//        urgentPlanContainer.addSubview(urgentPlanDropdown)
+//
+//        // Constraints
+//        NSLayoutConstraint.activate([
+//            container.topAnchor.constraint(equalTo: heightTextField.bottomAnchor, constant: 20),
+//            container.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+//            container.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+//
+//            urgentCheckbox.topAnchor.constraint(equalTo: container.topAnchor),
+//            urgentCheckbox.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            urgentCheckbox.heightAnchor.constraint(equalToConstant: 40),
+//
+//            urgentPlanContainer.topAnchor.constraint(equalTo: urgentCheckbox.bottomAnchor, constant: 10),
+//            urgentPlanContainer.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            urgentPlanContainer.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            urgentPlanContainer.heightAnchor.constraint(equalToConstant: 60),
+//            urgentPlanContainer.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+//
+//            urgentPlanDropdown.topAnchor.constraint(equalTo: urgentPlanContainer.topAnchor),
+//            urgentPlanDropdown.leadingAnchor.constraint(equalTo: urgentPlanContainer.leadingAnchor),
+//            urgentPlanDropdown.trailingAnchor.constraint(equalTo: urgentPlanContainer.trailingAnchor),
+//            urgentPlanDropdown.heightAnchor.constraint(equalToConstant: 60)
+//        ])
+//    }
+//
+//    private func setupActionButtons() {
+//        let container = UIView()
+//        container.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(container)
+//
+//        // Submit Button
+//        let submitButton = UIButton(type: .system)
+//        submitButton.setTitle("Submit", for: .normal)
+//        submitButton.setTitleColor(.white, for: .normal)
+//        submitButton.backgroundColor = .AddButton
+//        submitButton.layer.cornerRadius = 18
+//        submitButton.titleLabel?.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+//        submitButton.addTarget(self, action: #selector(Calculation), for: .touchUpInside)
+//        submitButton.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(submitButton)
+//
+//        // Cancel Button
+//        let cancelButton = UIButton(type: .system)
+//        cancelButton.setTitle("Cancel", for: .normal)
+//        cancelButton.setTitleColor(.white, for: .normal)
+//        cancelButton.backgroundColor = .AddButton
+//        cancelButton.layer.cornerRadius = 18
+//        cancelButton.titleLabel?.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+//        cancelButton.addTarget(self, action: #selector(Home), for: .touchUpInside)
+//        cancelButton.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(cancelButton)
+//
+//        // Constraints
+//        NSLayoutConstraint.activate([
+//            container.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+//            container.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+//            container.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20),
+//            container.heightAnchor.constraint(equalToConstant: 60),
+//
+//            submitButton.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+//            submitButton.widthAnchor.constraint(equalToConstant: 150),
+//            submitButton.topAnchor.constraint(equalTo: container.topAnchor),
+//            submitButton.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+//
+//            cancelButton.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+//            cancelButton.widthAnchor.constraint(equalToConstant: 150),
+//            cancelButton.topAnchor.constraint(equalTo: container.topAnchor),
+//            cancelButton.bottomAnchor.constraint(equalTo: container.bottomAnchor)
+//        ])
+//    }
+//
+//    // MARK: - Helper Methods
+//    private func createDropdownButton(title: String, options: [String], images: [UIImage?], selectionHandler: @escaping (String) -> Void) -> UIButton {
+//        let button = UIButton(type: .system)
+//        button.setTitle(title, for: .normal)
+//        button.setTitleColor(.black, for: .normal)
+//        button.backgroundColor = .TextField
+//        button.layer.cornerRadius = 15
+//        button.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .regular)
+//        button.contentHorizontalAlignment = .left
+//
+//        // Use UIButtonConfiguration for iOS 15+ instead of titleEdgeInsets
+//        if #available(iOS 15.0, *) {
+//            var config = UIButton.Configuration.plain()
+//            config.titlePadding = 10
+//            config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 15, bottom: 0, trailing: 0)
+//            button.configuration = config
+//        } else {
+//            button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 15, bottom: 0, right: 0)
+//        }
+//
+//        button.translatesAutoresizingMaskIntoConstraints = false
+//
+//        // Add hover preview action
+//        button.addAction(UIAction { _ in
+//            self.showImagePreview(for: button, with: title, images: images)
+//        }, for: .touchDown)
+//
+//        button.addAction(UIAction { _ in
+//            self.hideImagePreview()
+//        }, for: .touchUpInside)
+//
+//        button.addAction(UIAction { _ in
+//            self.hideImagePreview()
+//        }, for: .touchUpOutside)
+//
+//        var menuItems: [UIAction] = []
+//        for (index, option) in options.enumerated() {
+//            let iconImage = images.count > index ? images[index] : nil
+//            let action = UIAction(title: option, image: iconImage, handler: { _ in
+//                button.setTitle(option, for: .normal)
+//                selectionHandler(option)
+//            })
+//            menuItems.append(action)
+//        }
+//
+//        button.menu = UIMenu(title: "Select", children: menuItems)
+//        button.showsMenuAsPrimaryAction = true
+//
+//        return button
+//    }
+//
+//    private func setupDateTextField(container: UIView) {
+//        txtS.placeholder = "Select a Date"
+//        txtS.textColor = .black
+//        txtS.backgroundColor = .TextField
+//        txtS.layer.cornerRadius = 15
+//        txtS.font = UIFont.systemFont(ofSize: 16)
+//        txtS.textAlignment = .left
+//        txtS.isUserInteractionEnabled = true
+//
+//        let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//        let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//        label.text = "Start Date"
+//        label.textColor = .darkGray
+//        label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//        containerView.addSubview(label)
+//        txtS.leftView = containerView
+//        txtS.leftViewMode = .always
+//        txtS.translatesAutoresizingMaskIntoConstraints = false
+//        container.addSubview(txtS)
+//    }
+//
+//    private func setupDatePicker() {
+//        StartDatePicker.datePickerMode = .date
+//        StartDatePicker.preferredDatePickerStyle = .inline
+//        StartDatePicker.addTarget(self, action: #selector(dateChanged(_:)), for: .valueChanged)
+//        txtS.inputView = StartDatePicker
+//        txtS.delegate = self
+//
+//        let formatter = DateFormatter()
+//        formatter.dateFormat = "dd-MM-yyyy"
+//        formatter.dateStyle = .medium
+//        txtS.text = formatter.string(from: Date())
+//        currentStDate = Date()
+//    }
+//
+//    private func setupGestureRecognizers() {
+//        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
+//        view.addGestureRecognizer(tapGesture)
+//    }
+//
+//    // MARK: - Image Preview Methods
+//    private func showImagePreview(for button: UIButton, with title: String, images: [UIImage?]) {
+//        guard let currentTitle = button.currentTitle,
+//              let index = button.menu?.children.firstIndex(where: { ($0 as? UIAction)?.title == currentTitle }),
+//              index < images.count,
+//              let image = images[index] else {
+//            return
+//        }
+//
+//        // Create preview container
+//        previewContainer.backgroundColor = UIColor.black.withAlphaComponent(0.7)
+//        previewContainer.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(previewContainer)
+//
+//        // Create image view
+//        imagePreviewView.image = image
+//        imagePreviewView.contentMode = .scaleAspectFit
+//        imagePreviewView.translatesAutoresizingMaskIntoConstraints = false
+//        previewContainer.addSubview(imagePreviewView)
+//
+//        // Create title label
+//        let titleLabel = UILabel()
+//        titleLabel.text = title
+//        titleLabel.textColor = .white
+//        titleLabel.font = UIFont.boldSystemFont(ofSize: 18)
+//        titleLabel.textAlignment = .center
+//        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+//        previewContainer.addSubview(titleLabel)
+//
+//        // Create close button
+//        let closeButton = UIButton()
+//        closeButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+//        closeButton.tintColor = .white
+//        closeButton.addTarget(self, action: #selector(hideImagePreview), for: .touchUpInside)
+//        closeButton.translatesAutoresizingMaskIntoConstraints = false
+//        previewContainer.addSubview(closeButton)
+//
+//        // Constraints
+//        NSLayoutConstraint.activate([
+//            previewContainer.topAnchor.constraint(equalTo: view.topAnchor),
+//            previewContainer.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+//            previewContainer.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+//            previewContainer.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+//
+//            imagePreviewView.centerXAnchor.constraint(equalTo: previewContainer.centerXAnchor),
+//            imagePreviewView.centerYAnchor.constraint(equalTo: previewContainer.centerYAnchor),
+//            imagePreviewView.widthAnchor.constraint(equalTo: previewContainer.widthAnchor, multiplier: 0.8),
+//            imagePreviewView.heightAnchor.constraint(equalTo: previewContainer.heightAnchor, multiplier: 0.5),
+//
+//            titleLabel.bottomAnchor.constraint(equalTo: imagePreviewView.topAnchor, constant: -20),
+//            titleLabel.centerXAnchor.constraint(equalTo: previewContainer.centerXAnchor),
+//
+//            closeButton.topAnchor.constraint(equalTo: previewContainer.safeAreaLayoutGuide.topAnchor, constant: 20),
+//            closeButton.trailingAnchor.constraint(equalTo: previewContainer.trailingAnchor, constant: -20),
+//            closeButton.widthAnchor.constraint(equalToConstant: 40),
+//            closeButton.heightAnchor.constraint(equalToConstant: 40)
+//        ])
+//    }
+//
+//    @objc private func hideImagePreview() {
+//        previewContainer.removeFromSuperview()
+//    }
+//
+//    // MARK: - Action Methods
+//    @objc private func toggleUrgentWork() {
+//        isUrgent = !isUrgent
+//        urgentCheckbox.isSelected = isUrgent
+//        urgentPlanContainer.isHidden = !isUrgent
+//
+//        if !isUrgent {
+//            urgentPlan = nil
+//            urgentPlanDropdown.setTitle("Select Urgent Plan", for: .normal)
+//        }
+//    }
+//
+//    @objc private func widthTextFieldDidChange(_ textField: UITextField) {
+//        width = Int(textField.text ?? "") ?? 0
+//    }
+//
+//    @objc private func heightTextFieldDidChange(_ textField: UITextField) {
+//        height = Int(textField.text ?? "") ?? 0
+//    }
+//
+//    @objc private func handleTap() {
+//        view.endEditing(true)
+//    }
+//
+//    @objc func dateChanged(_ sender: UIDatePicker) {
+//        let selectedDate = sender.date
+//        currentStDate = selectedDate
+//        let formatter = DateFormatter()
+//        formatter.dateFormat = "dd-MM-yyyy"
+//        formatter.dateStyle = .medium
+//        txtS.text = formatter.string(from: sender.date)
+//        view.endEditing(true)
+//    }
+//
+//    @objc func Calculation() {
+//        guard let ceiling = currentCeilingCategory,
+//              let hook = currentHookCategory,
+//              let binding = currentBindingCategory,
+//              let customerName = customerNameTextField.text, !customerName.isEmpty,
+//              let phoneNumber = phoneNumberTextField.text, !phoneNumber.isEmpty,
+//              let address = addressTextField.text, !address.isEmpty,
+//              let area = areaTextField.text, !area.isEmpty,
+//              let startDate = currentStDate,
+//              width > 0,
+//              height > 0 else {
+//            showAlert(message: "Please fill in all required fields before submitting.")
+//            return
+//        }
+//
+//        if isUrgent && urgentPlan == nil {
+//            showAlert(message: "Please select an urgent plan.")
+//            return
+//        }
+//
+//        // Save customer info
+//        CustomerNames.append(customerName)
+//        CustomerPhones.append(phoneNumber)
+//        CustomerAddresses.append(address)
+//        UrgentFlags.append(isUrgent)
+//        UrgentPlans.append(urgentPlan ?? "")
+//        StartDates.append(startDate)
+//
+//        // Pass data to CalculatedResult
+//        calculatedVC.ceiling1 = ceiling
+//        calculatedVC.binding1 = binding
+//        calculatedVC.hook1 = hook
+//
+//        // If you need to pass urgent info to CalculatedResult, you'll need to:
+//        // 1. Add these properties to CalculatedResult class
+//        // 2. Uncomment these lines after adding the properties
+//        // calculatedVC.isUrgent = isUrgent
+//        // calculatedVC.urgentPlan = urgentPlan
+//
+//        calculatedVC.modalPresentationStyle = .fullScreen
+//        self.present(calculatedVC, animated: true, completion: nil)
+//    }
+//
+//    func showAlert(message: String) {
+//        let alert = UIAlertController(title: "Missing Information", message: message, preferredStyle: .alert)
+//        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+//        present(alert, animated: true, completion: nil)
+//    }
+//
+//    @objc func Home() {
+//        let alertController = UIAlertController(title: "Discard Project",
+//                                              message: "Are you sure you want to exit?",
+//                                              preferredStyle: .alert)
+//        let yesAction = UIAlertAction(title: "Yes", style: .destructive) { _ in
+//            let Hnav = HomePage()
+//            Hnav.modalPresentationStyle = .fullScreen
+//            self.present(Hnav, animated: true, completion: nil)
+//        }
+//        let noAction = UIAlertAction(title: "No", style: .cancel, handler: nil)
+//        alertController.addAction(yesAction)
+//        alertController.addAction(noAction)
+//
+//        present(alertController, animated: true)
+//    }
+//}
+//
+//// MARK: - UITextFieldDelegate
+//extension AddNew: UITextFieldDelegate {
+//    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+//        if textField == txtS && textField.text?.isEmpty == true {
+//            txtS.placeholder = "Select Date"
+//        }
+//        return true
+//    }
+//
+//    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+//        if textField == phoneNumberTextField {
+//            let allowedCharacters = CharacterSet.decimalDigits
+//            let characterSet = CharacterSet(charactersIn: string)
+//            return allowedCharacters.isSuperset(of: characterSet)
+//        }
+//        return true
+//    }
+//}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import UIKit
+
+var selectedCeilingCategory = UserDefaults.standard.array(forKey: "CeilingCategory") as? [String] ?? []
+var selectedHookCategory = UserDefaults.standard.array(forKey: "HookCategory") as? [String] ?? []
+var selectedBindingCategory = UserDefaults.standard.array(forKey: "BindingCategory") as? [String] ?? []
+//var selectedUrgentCategory = UserDefaults.standard.array(forKey: "UrgentCategory") as? [String] ?? []
+var selectedUrgentCategory: [String] = UserDefaults.standard.array(forKey: "UrgentCategory") as? [String] ?? []
+var height: Int = 0
+var width: Int = 0
+var Name: [String] = UserDefaults.standard.array(forKey: "Name") as? [String] ?? []
+var Address: [String] = UserDefaults.standard.array(forKey: "Address") as? [String] ?? []
+var Area: [String] = UserDefaults.standard.array(forKey: "Area") as? [String] ?? []
+//var Name = UserDefaults.standard.array(forKey: "Name") as? [String] ?? []
+//var Address = UserDefaults.standard.array(forKey: "Address") as? [String] ?? []
+//var Area = UserDefaults.standard.array(forKey: "Area") as? [String] ?? []
+//var Name = UserDefaults.standard.array(forKey: "Name") as? [String] ?? []
+//var Address = UserDefaults.standard.array(forKey: "Address") as? [String] ?? []
+//var Area = UserDefaults.standard.array(forKey: "Area") as? [String] ?? []
+var Total_Area = UserDefaults.standard.array(forKey: "Total_Area") as? [Double] ?? []
+var TotalPrice = UserDefaults.standard.array(forKey: "TotalPrice") as? [Double] ?? []
+var StartDates = UserDefaults.standard.array(forKey: "StartDates") as? [Date] ?? []
+func saveSelection() {
+    
+    UserDefaults.standard.set(Name, forKey: "Name")
+    UserDefaults.standard.set(Address, forKey: "Address")
+    UserDefaults.standard.set(Area, forKey: "Area")
+    UserDefaults.standard.set(Total_Area, forKey: "Total_Area")
+    UserDefaults.standard.set(TotalPrice, forKey: "TotalPrice")
+    UserDefaults.standard.set(selectedUrgentCategory, forKey: "UrgentCategory")
+    UserDefaults.standard.set(selectedCeilingCategory, forKey: "CeilingCategory")
+    UserDefaults.standard.set(selectedBindingCategory, forKey: "BindingCategory")
+    UserDefaults.standard.set(selectedHookCategory, forKey: "HookCategory")
+    UserDefaults.standard.set(StartDates, forKey: "StartDates")
+}
+let txtS = UITextField()
+let StartDatePicker = UIDatePicker()
+
+class AddNew: UIViewController {
+    
+    var currentCeilingCategory: String? = nil
+    var currentHookCategory: String? = nil
+    var currentBindingCategory: String? = nil
+    var currentUrgentCategory: String? = nil
+    var currentStDate: Date?
+    let calculatedVC = CalculatedResult()
+    var isUrgentWorkEnabled: Bool = false
+    var urgentWorkDropdown: UIButton!
+    
+    lazy var checkBoxButton: UIButton = {
+        let button = UIButton(type: .custom)
+        button.setImage(UIImage(systemName: "square"), for: .normal)
+        button.setImage(UIImage(systemName: "checkmark.square.fill"), for: .selected)
+        button.tintColor = .AddButton
+        button.addTarget(self, action: #selector(toggleCheckbox), for: .touchUpInside)
+        return button
+    }()
+
+    class MainContainerView: UIView {
+        
+        let scrollView = UIScrollView()
+        
+        func ViewContainer() -> UIView  {
+            let view  = UIView()
+            view.backgroundColor = .mainTop
+            view.layer.masksToBounds = true
+            return view
+        }
+                
+        class AddProjectContainerView: UIView, UITextFieldDelegate {
+                let CeilingiconImages: [UIImage?] = [
+                    UIImage(named: "Standard"),
+                    UIImage(named: "Vaulted"),
+                    UIImage(named: "Tray"),
+                    UIImage(named: "Aluminum"),
+                    UIImage(named: "Cathedral"),
+                    UIImage(named: "Beam")
+                ]
+                let HookiconImages: [UIImage?] = [
+                    UIImage(named: "C-Hook"),
+                    UIImage(named: "S-Hook"),
+                    UIImage(named: "Drop-Cieling-Hook"),
+                    UIImage(named: "Hooks"),
+                    UIImage(named: "Screw-in-Hook")
+                ]
+                let BindingImage: [UIImage?] = [
+                    UIImage(named: "Hay"),
+                    UIImage(named: "Wired")
+                ]
+            func SubViewContainer() -> UIView  {
+                let view  = UIView()
+                view.backgroundColor = .white
+                view.layer.cornerRadius = 30
+                view.layer.masksToBounds = true
+                return view
+            }
+            func createDropdownButton(title: String, options: [String], selectionHandler: @escaping (String) -> Void) -> UIButton {
+                let button = UIButton(type: .system)
+                button.setTitle(title, for: .normal)
+                if #available(iOS 15.0, *) {
+                    var config = UIButton.Configuration.bordered()
+                    config.background.cornerRadius = 13
+                    config.titlePadding = 10
+                    config.imagePadding = 10
+                    config.baseBackgroundColor = .TextField
+                    config.baseForegroundColor = .white
+                    button.configuration = config
+                } else {
+                    button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 150, bottom: 0, right: 10)
+                }
+                button.backgroundColor = .TextField
+                button.layer.cornerRadius = 15
+                button.setImage(UIImage(systemName: "chevron.down"), for: .normal)
+                button.configuration?.imagePlacement = .leading
+                button.configuration?.imagePadding = 20
+                button.configuration?.baseForegroundColor = .black
+                button.contentHorizontalAlignment = .trailing
+                button.frame.size.height = 30
+                button.setTitleColor(UIColor.black, for: .normal)
+                button.titleLabel?.font = UIFont.systemFont(ofSize: 16,weight: .ultraLight)
+                button.contentHorizontalAlignment = .left
+                
+                var menuItems: [UIAction] = []
+                for (index, option) in options.enumerated() {
+                    let iconImage = CeilingiconImages.count > index ? CeilingiconImages[index] : nil
+                    let action = UIAction(title: option, image: iconImage, handler: { _ in
+                        button.setTitle(option, for: .normal)
+                        selectionHandler(option)
+                    })
+                    menuItems.append(action)
+                }
+                button.menu = UIMenu(title: "Select", children: menuItems)
+                button.showsMenuAsPrimaryAction = true
+                return button
+            }
+            func HookDropdownButton(title: String, options: [String], selectionHandler: @escaping (String) -> Void) -> UIButton {
+                let button = UIButton(type: .system)
+                button.setTitle(title, for: .normal)
+                if #available(iOS 15.0, *) {
+                    var config = UIButton.Configuration.bordered()
+                    config.background.cornerRadius = 13
+                    config.titlePadding = 10
+                    config.imagePadding = 10
+                    config.baseBackgroundColor = .TextField
+                    config.baseForegroundColor = .white
+                    button.configuration = config
+                } else {
+                    button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 150, bottom: 0, right: 10)
+                }
+                button.layer.cornerRadius = 10
+                button.setImage(UIImage(systemName: "chevron.down"), for: .normal)
+                button.configuration?.imagePlacement = .leading
+                button.configuration?.baseForegroundColor = .black
+                button.configuration?.imagePadding = 20
+                button.frame.size.height = 30
+                button.setTitleColor(UIColor.black, for: .normal)
+                button.titleLabel?.font = UIFont.systemFont(ofSize: 16,weight: .ultraLight)
+                button.contentHorizontalAlignment = .left
+                
+                var menuItems: [UIAction] = []
+                for (index, option) in options.enumerated() {
+                    let iconImage = HookiconImages.count > index ? HookiconImages[index] : nil
+                    let action = UIAction(title: option, image: iconImage, handler: { _ in
+                        button.setTitle(option, for: .normal)
+                        selectionHandler(option)
+                    })
+                    menuItems.append(action)
+                }
+                button.menu = UIMenu(title: "Select", children: menuItems)
+                button.showsMenuAsPrimaryAction = true
+                return button
+            }
+            func BindingDropdownButton(title: String, options: [String], selectionHandler: @escaping (String) -> Void) -> UIButton {
+                let button = UIButton(type: .system)
+                button.setTitle(title, for: .normal)
+                if #available(iOS 15.0, *) {
+                    var config = UIButton.Configuration.bordered()
+                    config.background.cornerRadius = 13
+                    config.titlePadding = 10
+                    config.imagePadding = 10
+                    config.baseBackgroundColor = .TextField
+                    config.baseForegroundColor = .white
+                    button.configuration = config
+                } else {
+                    button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 150, bottom: 0, right: 10)
+                }
+                button.backgroundColor = .TextField
+                button.layer.cornerRadius = 10
+                button.setImage(UIImage(systemName: "chevron.down"), for: .normal)
+                button.configuration?.imagePlacement = .leading
+                button.configuration?.baseForegroundColor = .black
+                button.configuration?.imagePadding = 20
+                button.frame.size.height = 30
+                button.setTitleColor(UIColor.black, for: .normal)
+                button.titleLabel?.font = UIFont.systemFont(ofSize: 16,weight: .ultraLight)
+                button.contentHorizontalAlignment = .left
+                var menuItems: [UIAction] = []
+                for (index, option) in options.enumerated() {
+                    let iconImage = BindingImage.count > index ? BindingImage[index] : nil
+                    let action = UIAction(title: option, image: iconImage, handler: { _ in
+                        button.setTitle(option, for: .normal)
+                        selectionHandler(option)
+                    })
+                    menuItems.append(action)
+                }
+                button.menu = UIMenu(title: "Select", children: menuItems)
+                button.showsMenuAsPrimaryAction = true
+                return button
+            }
+            func UrgentWorkDropdownButton(title: String, options: [String], selectionHandler: @escaping (String) -> Void) -> UIButton {
+                let button = UIButton(type: .system)
+                button.setTitle(title, for: .normal)
+                if #available(iOS 15.0, *) {
+                    var config = UIButton.Configuration.bordered()
+                    config.background.cornerRadius = 13
+                    config.titlePadding = 10
+                    config.imagePadding = 10
+                    config.baseBackgroundColor = .TextField
+                    config.baseForegroundColor = .white
+                    button.configuration = config
+                } else {
+                    button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 150, bottom: 0, right: 10)
+                }
+                button.layer.cornerRadius = 10
+                button.setImage(UIImage(systemName: "chevron.down"), for: .normal)
+                button.configuration?.imagePlacement = .leading
+                button.configuration?.baseForegroundColor = .black
+                button.configuration?.imagePadding = 20
+                button.frame.size.height = 30
+                button.setTitleColor(UIColor.black, for: .normal)
+                button.titleLabel?.font = UIFont.systemFont(ofSize: 16,weight: .ultraLight)
+                button.contentHorizontalAlignment = .left
+                
+                var menuItems: [UIAction] = []
+                for (_, option) in options.enumerated() {
+//                    let iconImage = HookiconImages.count > index ? HookiconImages[index] : nil
+                    let action = UIAction(title: option, handler: { _ in
+                        button.setTitle(option, for: .normal)
+                        selectionHandler(option)
+                    })
+                    menuItems.append(action)
+                }
+                button.menu = UIMenu(title: "Select", children: menuItems)
+                button.showsMenuAsPrimaryAction = true
+                return button
+            }
+             func Start_Date() -> UITextField {
+                 txtS.placeholder = "Select a Date"
+                 txtS.textColor = .black
+                 txtS.backgroundColor = .TextField
+                 txtS.layer.cornerRadius = 15
+                 txtS.font = UIFont.systemFont(ofSize: 16)
+                 txtS.textAlignment = .left
+                 txtS.isUserInteractionEnabled = true
+
+                 let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+                 let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+                 label.text = "Start Date"
+                 label.textColor = .darkGray
+                 label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+                 containerView.addSubview(label)
+                 txtS.leftView = containerView
+                 txtS.leftViewMode = .always
+
+                 return txtS
+             }
+            func WidthTextField() -> UITextField {
+                let txt = UITextField()
+                txt.placeholder = "Enter Width in ft "
+                txt.textColor = .black
+                txt.backgroundColor = .TextField
+                txt.layer.cornerRadius = 15
+                txt.frame.size.height = 50
+                txt.keyboardType = .decimalPad
+                txt.delegate = self
+                let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: txt.frame.height))
+                txt.leftView = paddingView
+                txt.leftViewMode = .always
+                txt.addTarget(self, action: #selector((textFieldDidEndEditing)), for: .editingChanged)
+                return txt
+            }
+            
+//            @objc func textFieldDidEndEditing(_ textField: UITextField) {
+//                if let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
+            @objc func textFieldDidEndEditing(_ textField: UITextField) {
+                width = Int(textField.text ?? "") ?? 0
+            }
+            
+           func NameTextField() -> UITextField {
+               let txt = UITextField()
+               txt.placeholder = "Enter Full Name "
+               txt.textColor = .black
+               txt.backgroundColor = .TextField
+               txt.layer.cornerRadius = 15
+               txt.frame.size.height = 50
+               txt.keyboardType = .default
+               txt.autocapitalizationType = .words
+               txt.delegate = self
+               txt.autocorrectionType = .no
+               let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: txt.frame.height))
+               txt.leftView = paddingView
+               txt.leftViewMode = .always
+               txt.addTarget(self, action: #selector(nameTextFieldDidEndEditing(_:)), for: .editingChanged)
+               return txt
+           }
+          
+            @objc func nameTextFieldDidEndEditing(_ textField: UITextField) {
+                if let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
+                    Name = [text]
+                    UserDefaults.standard.set(Name, forKey: "Name")
+                }
+//                if let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
+//                       Name.append(text)
+//                       UserDefaults.standard.set(Name, forKey: "Name")
+//                   }
+//                if let text = textField.text, !text.isEmpty {
+//                    Name.append(text)
+//                }
+            }
+            func AddressTextField() -> UITextField {
+                let txt = UITextField()
+                txt.placeholder = "Enter Your Complete Address "
+                txt.textColor = .black
+                txt.backgroundColor = .TextField
+                txt.layer.cornerRadius = 15
+                txt.frame.size.height = 50
+                txt.keyboardType = .default
+                txt.delegate = self
+                let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: txt.frame.height))
+                txt.leftView = paddingView
+                txt.leftViewMode = .always
+                txt.addTarget(self, action: #selector((AddresstextFieldDidEndEditing)), for: .editingChanged)
+                return txt
+            }
+            
+            @objc func AddresstextFieldDidEndEditing(_ textField: UITextField) {
+                if let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
+//                    Address.append(text)
+                    Address = [text]
+                    UserDefaults.standard.set(Address, forKey: "Address")
+                }
+//                if let text = textField.text, !text.isEmpty {
+//                    Address.append(text)
+//                }
+            }
+
+            
+            func AreaTextField() -> UITextField {
+                let txt = UITextField()
+                txt.placeholder = "Enter Your Area "
+                txt.textColor = .black
+                txt.backgroundColor = .TextField
+                txt.layer.cornerRadius = 15
+                txt.frame.size.height = 50
+                txt.keyboardType = .default
+                txt.delegate = self
+                let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: txt.frame.height))
+                txt.leftView = paddingView
+                txt.leftViewMode = .always
+                txt.addTarget(self, action: #selector((AreatextFieldDidEndEditing)), for: .editingChanged)
+                return txt
+            }
+            
+            @objc func AreatextFieldDidEndEditing(_ textField: UITextField) {
+                if let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
+//                    Area.append(text)
+                    Area = [text]
+                    UserDefaults.standard.set(Area, forKey: "Area")
+                }
+//                if let text = textField.text, !text.isEmpty {
+//                    Area.append(text)
+//                }
+            }
+            
+            func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+                if textField.placeholder?.contains("Area") == true {
+                    let allowedCharacters = CharacterSet.decimalDigits
+                    let characterSet = CharacterSet(charactersIn: string)
+                    return allowedCharacters.isSuperset(of: characterSet) || string == "."
+                }
+                return true
+            }
+
+            func HeightTextField() -> UITextField {
+                let txt = UITextField()
+                txt.placeholder = "Enter Height in ft"
+                txt.textColor = .black
+                txt.backgroundColor = .TextField
+                txt.layer.cornerRadius = 15
+                txt.frame.size.height = 50
+                txt.keyboardType = .decimalPad
+                txt.delegate = self
+                let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 15, height: txt.frame.height))
+                txt.leftView = paddingView
+                txt.leftViewMode = .always
+                txt.addTarget(self, action: #selector((HtextFieldDidEndEditing)), for: .editingChanged)
+                return txt
+            }
+            
+            @objc func HtextFieldDidEndEditing(_ textField: UITextField) {
+                height = Int(textField.text ?? "") ?? 0
+            }
+            
+            func Heading(ProjectName: String) -> UIView {
+                let containerView = UIView()
+                containerView.layer.cornerRadius = 15
+                containerView.backgroundColor = .white
+                containerView.translatesAutoresizingMaskIntoConstraints = false
+                let headtext = UILabel()
+                headtext.text = " \(ProjectName)"
+                headtext.textColor = .black
+                headtext.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+                headtext.textAlignment = .center
+                headtext.translatesAutoresizingMaskIntoConstraints = false
+                containerView.addSubview(headtext)
+                
+                UIKit.NSLayoutConstraint.activate([
+                    headtext.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+                    headtext.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+                    containerView.heightAnchor.constraint(equalToConstant: 50),
+                    containerView.widthAnchor.constraint(equalToConstant: 200)
+                ])
+                return containerView
+            }
+            
+            func Submit() -> UIButton {
+                let button = UIButton(type: .system)
+                button.setTitle("Submit", for: .normal)
+                button.setTitleColor(.white, for: .normal)
+                button.backgroundColor = .AddButton
+                button.layer.cornerRadius = 18
+                button.titleLabel?.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+                button.translatesAutoresizingMaskIntoConstraints = false
+                return button
+            }
+            func Cancel() -> UIButton {
+                let button = UIButton(type: .system)
+                button.setTitle("Cancel", for: .normal)
+                button.setTitleColor(.white, for: .normal)
+                button.backgroundColor = .AddButton
+                button.layer.cornerRadius = 18
+                button.titleLabel?.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+                button.translatesAutoresizingMaskIntoConstraints = false
+                return button
+            }
+        }
+    }
+    
+    func ResetValue(){
+        selectedHookCategory.removeAll()
+        selectedBindingCategory.removeAll()
+        selectedCeilingCategory.removeAll()
+        Total_Area.removeAll()
+        TotalPrice.removeAll()
+        StartDates.removeAll()
+        CompTsaveSelection()
+        saveSelection()
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
+        view.addGestureRecognizer(tapGesture)
+        
+        view.backgroundColor = .white
+        
+        // Logo setup
+        let logoImageView = UIImageView()
+        logoImageView.image = UIImage(named: "Logo")
+        logoImageView.contentMode = .scaleAspectFit
+        logoImageView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(logoImageView)
+        
+        // Main container setup
+        let MainClass = MainContainerView()
+        MainClass.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(MainClass)
+        
+        // Scroll view setup
+        let scrollView = UIScrollView()
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.alwaysBounceVertical = true
+        view.addSubview(scrollView)
+        
+        // Content view for scroll view
+        let contentView = UIView()
+        contentView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.addSubview(contentView)
+        
+        let Class = MainContainerView.AddProjectContainerView()
+        Class.translatesAutoresizingMaskIntoConstraints = false
+        contentView.addSubview(Class)
+        
+        let View = MainClass.ViewContainer()
+        contentView.addSubview(View)
+        View.translatesAutoresizingMaskIntoConstraints = false
+        
+        let SubView = Class.SubViewContainer()
+        contentView.addSubview(SubView)
+        SubView.translatesAutoresizingMaskIntoConstraints = false
+        
+        // Constraints for scroll view and content view
+        NSLayoutConstraint.activate([
+            // Logo constraints
+            logoImageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -20),
+            logoImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            logoImageView.widthAnchor.constraint(equalToConstant: 100),
+            logoImageView.heightAnchor.constraint(equalToConstant: 100),
+            
+            // Scroll view constraints
+            scrollView.topAnchor.constraint(equalTo: logoImageView.bottomAnchor, constant: -10),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            
+            // Content view constraints
+            contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
+            contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
+            contentView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
+            contentView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor),
+            contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor),
+            
+            // Other views
+            View.leftAnchor.constraint(equalTo: contentView.leftAnchor),
+            View.rightAnchor.constraint(equalTo: contentView.rightAnchor),
+            View.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: 50),
+            View.heightAnchor.constraint(equalToConstant: 1100),
+            
+            SubView.leftAnchor.constraint(equalTo: contentView.leftAnchor, constant: 16.5),
+            SubView.rightAnchor.constraint(equalTo: contentView.rightAnchor, constant: -16.5),
+            SubView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 80),
+            SubView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -20),
+//            SubView.heightAnchor.constraint(equalToConstant: 100)
+        ])
+        
+        // Form elements
+        let dropDown = Class.createDropdownButton(title: "Select Ceiling Category", options: ["Standard", "Vaulted", "Tray", "Aluminum", "Cathedral", "Beam"]) { selectedOption in
+            self.currentCeilingCategory = selectedOption
+        }
+        contentView.addSubview(dropDown)
+        dropDown.frame = CGRect(x: 36, y: 180, width: 330, height: 60)
+        
+        let HookdropDown = Class.HookDropdownButton(title: "Select Hook-Type", options: ["C-Hooks", "S-Hooks", "Drop-Ceiling", "Hooks", "Screw-in-Hooks"]) { selectedOption in
+            self.currentHookCategory = selectedOption
+        }
+        contentView.addSubview(HookdropDown)
+        HookdropDown.frame = CGRect(x: 36, y: 257, width: 330, height: 60)
+        
+        let BindingdropDown = Class.BindingDropdownButton(title: "Select Binding-Type", options: ["Hay", "Copper-Wire"]) { selectedOption in
+            self.currentBindingCategory = selectedOption
+        }
+        contentView.addSubview(BindingdropDown)
+        BindingdropDown.frame = CGRect(x: 36, y: 335, width: 330, height: 60)
+        
+        // Urgent work checkbox and label
+        let urgentLabel = UILabel()
+        urgentLabel.text = "Urgent Work"
+        urgentLabel.textColor = .black
+        urgentLabel.font = UIFont.systemFont(ofSize: 16)
+        
+        checkBoxButton.translatesAutoresizingMaskIntoConstraints = false
+        urgentLabel.translatesAutoresizingMaskIntoConstraints = false
+        
+        let urgentStack = UIStackView(arrangedSubviews: [checkBoxButton, urgentLabel])
+        urgentStack.axis = .horizontal
+        urgentStack.spacing = 10
+        urgentStack.alignment = .center
+        urgentStack.translatesAutoresizingMaskIntoConstraints = false
+        contentView.addSubview(urgentStack)
+        
+        NSLayoutConstraint.activate([
+            urgentStack.topAnchor.constraint(equalTo: BindingdropDown.bottomAnchor, constant: 10),
+            urgentStack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 36),
+            checkBoxButton.widthAnchor.constraint(equalToConstant: 25),
+            checkBoxButton.heightAnchor.constraint(equalToConstant: 25)
+        ])
+        urgentWorkDropdown = Class.UrgentWorkDropdownButton(title: "Select Urgent-Category", options: ["3 Days (+20%)", "5 Days (+15%)", "7 Days (+10%)"]) { selectedOption in
+            self.currentUrgentCategory = selectedOption
+//            selectedUrgentCategory.append(selectedOption)
+            selectedUrgentCategory = [selectedOption]
+            UserDefaults.standard.set(selectedUrgentCategory, forKey: "UrgentCategory")
+        }
+//        urgentWorkDropdown = Class.UrgentWorkDropdownButton(title: "Select Urgent-Category", options: ["3 Days (+20%)", "5 Days (+15%)", "7 Days (+10%)"]) { selectedOption in
+//            self.currentUrgentCategory = selectedOption
+//        }
+        urgentWorkDropdown.isEnabled = false
+        urgentWorkDropdown.alpha = 0.5
+        contentView.addSubview(urgentWorkDropdown)
+        urgentWorkDropdown.frame = CGRect(x: 36, y: 440, width: 330, height: 60)
+        
+        // Date picker setup
+        StartDatePicker.datePickerMode = .date
+        StartDatePicker.preferredDatePickerStyle = .inline
+        StartDatePicker.addTarget(self, action: #selector(dateChanged(_:)), for: .valueChanged)
+        txtS.inputView = StartDatePicker
+        txtS.delegate = self
+        
+        let formatter = DateFormatter()
+        formatter.dateFormat = "dd-MM-yyyy"
+        formatter.dateStyle = .medium
+        txtS.text = formatter.string(from: Date())
+        calculatedVC.StDate = Date()
+        
+        // Add other form fields
+        let NameTextField = Class.NameTextField()
+        NameTextField.frame = CGRect(x: 36, y: 100, width: 330, height: 60)
+        contentView.addSubview(NameTextField)
+        
+        let dateTextField = Class.Start_Date()
+        dateTextField.frame = CGRect(x: 36, y: 520, width: 330, height: 60)
+        contentView.addSubview(dateTextField)
+        
+        let widthTextField = Class.WidthTextField()
+        widthTextField.delegate = self
+        widthTextField.frame = CGRect(x: 36, y: 600, width: 330, height: 60)
+        contentView.addSubview(widthTextField)
+        
+        let heightTextField = Class.HeightTextField()
+        heightTextField.delegate = self
+        heightTextField.frame = CGRect(x: 36, y: 680, width: 330, height: 60)
+        contentView.addSubview(heightTextField)
+        
+        let AddressTextField = Class.AddressTextField()
+        AddressTextField.frame = CGRect(x: 36, y: 760, width: 330, height: 60)
+        contentView.addSubview(AddressTextField)
+        
+        let AreaTextField = Class.AreaTextField()
+        AreaTextField.frame = CGRect(x: 36, y: 840, width: 330, height: 60)
+        contentView.addSubview(AreaTextField)
+        
+        let pageName = Class.Heading(ProjectName: "Add Ceiling Details")
+        contentView.addSubview(pageName)
+        NSLayoutConstraint.activate([
+            pageName.centerXAnchor.constraint(equalTo: contentView.centerXAnchor, constant: -85),
+            pageName.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 20)
+        ])
+        
+        let Submitbutton = Class.Submit()
+        contentView.addSubview(Submitbutton)
+        NSLayoutConstraint.activate([
+            Submitbutton.centerXAnchor.constraint(equalTo: contentView.centerXAnchor, constant: -100),
+            Submitbutton.widthAnchor.constraint(equalToConstant: 130),
+            Submitbutton.heightAnchor.constraint(equalToConstant: 55),
+            Submitbutton.topAnchor.constraint(equalTo: AreaTextField.bottomAnchor, constant: 30),
+            Submitbutton.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -50),
+        ])
+        
+        let Cancelbutton = Class.Cancel()
+        contentView.addSubview(Cancelbutton)
+        NSLayoutConstraint.activate([
+            Cancelbutton.centerXAnchor.constraint(equalTo: contentView.centerXAnchor, constant: 100),
+            Cancelbutton.widthAnchor.constraint(equalToConstant: 130),
+            Cancelbutton.heightAnchor.constraint(equalToConstant: 55),
+            Cancelbutton.topAnchor.constraint(equalTo: AreaTextField.bottomAnchor, constant: 30),
+            Cancelbutton.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -50),
+        ])
+        
+        Submitbutton.addTarget(self, action: #selector(Calculation), for: .touchUpInside)
+        Cancelbutton.addTarget(self, action: #selector(Home), for: .touchUpInside)
+    }
+    
+    @objc func toggleCheckbox() {
+        checkBoxButton.isSelected = !checkBoxButton.isSelected
+        isUrgentWorkEnabled = checkBoxButton.isSelected
+        urgentWorkDropdown.isEnabled = isUrgentWorkEnabled
+        urgentWorkDropdown.alpha = isUrgentWorkEnabled ? 1.0 : 0.5
+    }
+    
+    @objc func handleTap() {
+        self.view.endEditing(true)
+    }
+    
+    @objc func Calculation() {
+        guard let ceiling = currentCeilingCategory,
+              let hook = currentHookCategory,
+              let binding = currentBindingCategory,
+              width > 0,
+              height > 0,
+              !Name.isEmpty,
+              !Address.isEmpty,
+              !Area.isEmpty else {
+            showAlert(message: "Please fill in all required fields before submitting.")
+            return
+        }
+        
+        if isUrgentWorkEnabled && currentUrgentCategory == nil {
+            showAlert(message: "Please select an urgent work category.")
+            return
+        }
+                
+        if !isUrgentWorkEnabled {
+            selectedUrgentCategory.append("None")
+            UserDefaults.standard.set(selectedUrgentCategory, forKey: "UrgentCategory")
+        }
+        
+        calculatedVC.ceiling1 = ceiling
+        calculatedVC.binding1 = binding
+        calculatedVC.hook1 = hook
+        calculatedVC.name1 = Name
+        calculatedVC.address1 = Address
+        calculatedVC.area1 = Area
+        
+        calculatedVC.modalPresentationStyle = .fullScreen
+        self.present(calculatedVC, animated: false, completion: nil)
+//    @objc func Calculation() {
+//        guard let ceiling = currentCeilingCategory,
+//              let hook = currentHookCategory,
+//              let binding = currentBindingCategory,
+//              width > 0,
+//              height > 0 else {
+//            showAlert(message: "Please fill in all required fields before submitting.")
+//            return
+//        }
+//        calculatedVC.ceiling1 = ceiling
+//        calculatedVC.binding1 = binding
+//        calculatedVC.hook1 = hook
+//
+//        calculatedVC.modalPresentationStyle = .fullScreen
+//        self.present(calculatedVC, animated: false, completion: nil)
+    }
+    
+    func showAlert(message: String) {
+        let alert = UIAlertController(title: "Missing Information", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+        present(alert, animated: false, completion: nil)
+    }
+    
+    @objc func Home() {
+        let alertController = UIAlertController(title: "Discard Project", message: "Are You sure you want to Exit?", preferredStyle: .alert)
+        let yesAction = UIAlertAction(title: "Yes", style: .destructive) { _ in
+            let Hnav = HomePage()
+            Hnav.modalPresentationStyle = .fullScreen
+            self.present(Hnav, animated: false, completion: nil)
+        }
+        let noAction = UIAlertAction(title: "No", style: .cancel, handler: nil)
+        alertController.addAction(yesAction)
+        alertController.addAction(noAction)
+        
+        present(alertController, animated: false)
+    }
+    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        if textField.placeholder?.contains("Name") == true {
+            let allowedCharacters = CharacterSet.letters
+            let allowedWhitespace = CharacterSet.whitespaces
+            let characterSet = CharacterSet(charactersIn: string)
+            return allowedCharacters.isSuperset(of: characterSet) || allowedWhitespace.isSuperset(of: characterSet)
+        }
+        return true
+    }
+    
+    @objc func dateChanged(_ sender: UIDatePicker) {
+        let selectedDate = sender.date
+        calculatedVC.StDate = selectedDate
+        let formatter = DateFormatter()
+        formatter.dateFormat = "dd-MM-yyyy"
+        formatter.dateStyle = .medium
+        txtS.text = formatter.string(from: sender.date)
+        view.endEditing(true)
+    }
+}
+
+extension AddNew: UITextFieldDelegate {
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+        if textField == txtS && textField.text?.isEmpty == true {
+            txtS.placeholder = "Select Date"
+        }
+        return true
+    }
+}
+
+#Preview{
+    AddNew()
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+////#Preview {
+////    let vc = Pending_Project_Detail()
+////    vc.tempIndex = 0
+////    return vc
+////}
+
+
+//    private func loadProjectData() {
+//        guard let index = tempIndex, index < totalArea.count else {
+//            print("Invalid index or no data found")
+//            return
+//        }
+//
+//        // Main Container
+//        let mainView = UIView()
+//        mainView.backgroundColor = .mainTop
+//        mainView.layer.masksToBounds = true
+//        mainView.translatesAutoresizingMaskIntoConstraints = false
+//        contentView.addSubview(mainView)
+//
+//        // Sub Container
+//        let subView = UIView()
+//        subView.backgroundColor = .black
+//        subView.layer.cornerRadius = 30
+//        subView.layer.masksToBounds = true
+//        subView.translatesAutoresizingMaskIntoConstraints = false
+//        contentView.addSubview(subView)
+//
+//        NSLayoutConstraint.activate([
+//            mainView.topAnchor.constraint(equalTo: contentView.topAnchor/*, constant: 200*/),
+//            mainView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+//            mainView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+//            mainView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
+//
+//            subView.topAnchor.constraint(equalTo: mainView.topAnchor, constant: 80),
+//            subView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+//            subView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+//            subView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -30)
+//        ])
+//
+//        // Add Customer Name Display (like in your screenshot)
+//        let customerDisplayLabel = UILabel()
+//        customerDisplayLabel.text = CName[index] // This will show "REALTOR CELINOSA REST AND GARIA SUPER"
+//        customerDisplayLabel.textColor = .darkGray
+//        customerDisplayLabel.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+//        customerDisplayLabel.textAlignment = .center
+//        customerDisplayLabel.numberOfLines = 0 // Allow multiple lines
+//        customerDisplayLabel.translatesAutoresizingMaskIntoConstraints = false
+//        subView.addSubview(customerDisplayLabel)
+//
+//        // Heading
+////        let heading = createHeadingLabel(text: "Project Detail")
+////        contentView.addSubview(heading)
+//        // Heading
+//        let heading = createHeadingLabel(text: "Project Detail")
+//        contentView.addSubview(heading)
+//
+//        NSLayoutConstraint.activate([
+//            // Customer display label constraints
+//            customerDisplayLabel.topAnchor.constraint(equalTo: subView.topAnchor, constant: 20),
+//            customerDisplayLabel.leadingAnchor.constraint(equalTo: subView.leadingAnchor, constant: 20),
+//            customerDisplayLabel.trailingAnchor.constraint(equalTo: subView.trailingAnchor, constant: -20),
+//
+//            heading.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 10),
+//            heading.centerXAnchor.constraint(equalTo: contentView.centerXAnchor)
+//        ])
+//
+//        // Rest of your existing code...
+//        var previousField: UIView? = customerDisplayLabel // Start fields below customer name
+//        let spacing: CGFloat = 15
+//        let fieldHeight: CGFloat = 60
+//        let horizontalPadding: CGFloat = 20
+//
+//        // Customer Name
+//        let customerNameField = createTextField(label: "Customer Name", value: CName[index])
+//        subView.addSubview(customerNameField)
+//        positionField(customerNameField, below: heading, in: subView, topConstant: 20)
+//        previousField = customerNameField
+//
+//        // Customer Address
+//        let customerAddressField = createTextField(label: "Customer Address", value: CAddress[index])
+//        subView.addSubview(customerAddressField)
+//        positionField(customerAddressField, below: previousField, in: subView, topConstant: spacing)
+//        previousField = customerAddressField
+//
+//        // Phone Number
+//        let phoneField = createTextField(label: "Phone Number", value: CPhoneNumer[index])
+//        subView.addSubview(phoneField)
+//        positionField(phoneField, below: previousField, in: subView, topConstant: spacing)
+//        previousField = phoneField
+//
+//        // Ceiling Category
+//        let ceilingField = createTextField(label: "Ceiling-Category", value: ceilingCategory[index])
+//        subView.addSubview(ceilingField)
+//        positionField(ceilingField, below: previousField, in: subView, topConstant: spacing)
+//        previousField = ceilingField
+//
+//        // Hook Category
+//        let hookField = createTextField(label: "Hook-Category", value: hookCategory[index])
+//        subView.addSubview(hookField)
+//        positionField(hookField, below: previousField, in: subView, topConstant: spacing)
+//        previousField = hookField
+//
+//        // Binding Category
+//        let bindingField = createTextField(label: "Binding-Category", value: bindingCategory[index])
+//        subView.addSubview(bindingField)
+//        positionField(bindingField, below: previousField, in: subView, topConstant: spacing)
+//        previousField = bindingField
+//
+//        // Start Date
+//        let formatter = DateFormatter()
+//        formatter.dateFormat = "dd-MM-yyyy"
+//        let startDateField = createTextField(label: "Start Date", value: formatter.string(from: startDate[index]))
+//        subView.addSubview(startDateField)
+//        positionField(startDateField, below: previousField, in: subView, topConstant: spacing)
+//        previousField = startDateField
+//
+//        // Complete Date
+//        let completeDateField = createCompleteDateField()
+//        subView.addSubview(completeDateField)
+//        positionField(completeDateField, below: previousField, in: subView, topConstant: spacing)
+//        previousField = completeDateField
+//
+//        // Total Area
+//        let areaField = createTextField(label: "Total Area", value: "\(totalArea[index]) ft²")
+//        subView.addSubview(areaField)
+//        positionField(areaField, below: previousField, in: subView, topConstant: spacing)
+//        previousField = areaField
+//
+//        // Total Price
+//        let priceField = createTextField(label: "Paid Amount", value: "\(totalPrice[index]) Rs.")
+//        subView.addSubview(priceField)
+//        positionField(priceField, below: previousField, in: subView, topConstant: spacing)
+//        previousField = priceField
+//
+//        // Buttons
+//        let saveButton = createButton(title: "Save", color: .SavedButton, action: #selector(Saved))
+//        subView.addSubview(saveButton)
+//
+//        let cancelButton = createButton(title: "Cancel", color: .AddButton, action: #selector(Back))
+//        subView.addSubview(cancelButton)
+//
+//        NSLayoutConstraint.activate([
+//            saveButton.leadingAnchor.constraint(equalTo: subView.leadingAnchor, constant: horizontalPadding),
+//            saveButton.widthAnchor.constraint(equalToConstant: 130),
+//            saveButton.heightAnchor.constraint(equalToConstant: 55),
+//            saveButton.topAnchor.constraint(equalTo: previousField!.bottomAnchor, constant: 30),
+//            saveButton.bottomAnchor.constraint(equalTo: subView.bottomAnchor, constant: -20),
+//
+//            cancelButton.trailingAnchor.constraint(equalTo: subView.trailingAnchor, constant: -horizontalPadding),
+//            cancelButton.widthAnchor.constraint(equalToConstant: 130),
+//            cancelButton.heightAnchor.constraint(equalToConstant: 55),
+//            cancelButton.centerYAnchor.constraint(equalTo: saveButton.centerYAnchor)
+//        ])
+//    }
+
+
+
+
+
+
+
+
+
+
+//import UIKit
+//
+//let txtC = UITextField()
+// let DatePicker = UIDatePicker()
+//
+//class Pending_Project_Detail: UIViewController {
+//
+//    var completeDate: Date? = nil
+//
+//    let scrollView: UIScrollView = {
+//        let sv = UIScrollView()
+//        sv.translatesAutoresizingMaskIntoConstraints = false
+//        sv.alwaysBounceVertical = true
+//        return sv
+//    }()
+//
+//    let contentView: UIView = {
+//        let view = UIView()
+//        view.translatesAutoresizingMaskIntoConstraints = false
+//        return view
+//    }()
+//
+//    var totalArea = UserDefaults.standard.array(forKey: "Total_Area") as? [Double] ?? []
+//    var totalPrice = UserDefaults.standard.array(forKey: "TotalPrice") as? [Double] ?? []
+//    var ceilingCategory = UserDefaults.standard.array(forKey: "CeilingCategory") as? [String] ?? []
+//    var hookCategory = UserDefaults.standard.array(forKey: "HookCategory") as? [String] ?? []
+//    var bindingCategory = UserDefaults.standard.array(forKey: "BindingCategory") as? [String] ?? []
+//    var startDate = UserDefaults.standard.array(forKey: "StartDates") as? [Date] ?? []
+//    var CName =  UserDefaults.standard.array(forKey: "Name") as? [String] ?? []
+//    var CAddress: [String] = UserDefaults.standard.array(forKey: "Address") as? [String] ?? []
+////    var Area: [String] = UserDefaults.standard.array(forKey: "Area") as? [String] ?? []
+//    var CPhoneNumer = UserDefaults.standard.array(forKey: "PhoneNumber") as? [String] ?? []
+//
+//    class MainContainerView: UIView {
+//        func ViewContainer() -> UIView  {
+//            let view  = UIView()
+//            view.backgroundColor = .mainTop
+//            view.layer.masksToBounds = true
+//            return view
+//        }
+//        class ProjectDetailContainerView: UIView, UITextFieldDelegate {
+//            func SubViewContainer() -> UIView  {
+//                let view  = UIView()
+//                view.backgroundColor = .white
+//                view.layer.cornerRadius = 30
+//                view.layer.masksToBounds = true
+//                return view
+//            }
+//
+//            func CustomerName(/*CName: String*/) -> UITextField {
+//                let txt = UITextField()
+////                txt.text = "\(CName)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 15
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false // Make it non-editable
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 240, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Customer Name"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)          // Add label inside container
+//                txt.leftView = containerView        // Set container view as leftView
+//                txt.leftViewMode = .always
+//
+//                return txt
+//            }
+//
+//            func CustomerAddress(/*CAddress: String*/) -> UITextField {
+//                let txt = UITextField()
+////                txt.text = "\(CAddress)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 15
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false // Make it non-editable
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 240, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Customer Address"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)          // Add label inside container
+//                txt.leftView = containerView        // Set container view as leftView
+//                txt.leftViewMode = .always
+//
+//                return txt
+//            }
+//
+//            func CustomerPhNum(/*CPhNum: String*/) -> UITextField {
+//                let txt = UITextField()
+////                txt.text = "\(CPhNum)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 15
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false // Make it non-editable
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 240, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Phone Number"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)          // Add label inside container
+//                txt.leftView = containerView        // Set container view as leftView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//
+//            func Ceiling(/*CeilingName: String*/) -> UITextField {
+//                let txt = UITextField()
+////                txt.text = "\(CeilingName)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 18)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Ceiling-Category"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//            func Hook(/*HookName: String*/) -> UITextField {
+//                let txt = UITextField()
+////                txt.text = "\(HookName)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 18)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Hook-Category"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                label.textColor = .darkGray
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//            func Bindind(/*BindingName: String*/) -> UITextField {
+//                let txt = UITextField()
+////                txt.text = "\(BindingName)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 18)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Binding-Category"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//            func Area(/*Area: Double*/) -> UITextField {
+//                let txt = UITextField()
+////                txt.text = "\(Area) ft²"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Total Area"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//            func Total_Price(/*Total_Price: Double*/) -> UITextField {
+//                let txt = UITextField()
+////                txt.text = "\(Total_Price) Rs."
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 15
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Paid Amount"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//
+//                return txt
+//            }
+//            func StartDate(/*SDate: Date*/) -> UITextField {
+//                let txt = UITextField()
+//                let formatter = DateFormatter()
+//                formatter.dateFormat = "dd-MM-yyyy"
+////                txt.text = formatter.string(from: SDate)
+////                txt.text = "\(SDate)"
+//                txt.textColor = .black
+//                txt.backgroundColor = .TextField
+//                txt.layer.cornerRadius = 10
+//                txt.font = UIFont.systemFont(ofSize: 16)
+//                txt.textAlignment = .left
+//                txt.isUserInteractionEnabled = false
+//                let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//                let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                label.text = "Start Date"
+//                label.textColor = .darkGray
+//                label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                containerView.addSubview(label)
+//                txt.leftView = containerView
+//                txt.leftViewMode = .always
+//                return txt
+//            }
+//             func Complete_Date() -> UITextField {
+//                 txtC.placeholder = "Select a Date"
+//                 txtC.textColor = .black
+//                 txtC.backgroundColor = .TextField
+//                 txtC.layer.cornerRadius = 10
+//                 txtC.font = UIFont.systemFont(ofSize: 16)
+//                 txtC.textAlignment = .left
+//                 txtC.isUserInteractionEnabled = true
+//
+//                 let containerView = UIView(frame: CGRect(x: 0, y: 0, width: 220, height: 50))
+//                 let label = UILabel(frame: CGRect(x: 15, y: 0, width: 180, height: 50))
+//                 label.text = "Complete Date"
+//                 label.textColor = .darkGray
+//                 label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+//                 containerView.addSubview(label)
+//                 txtC.leftView = containerView
+//                 txtC.leftViewMode = .always
+//
+//                 return txtC
+//             }
+//            func Heading(ProjectName: String) -> UIView {
+//                let containerView = UIView()
+//                containerView.layer.cornerRadius = 15
+//                containerView.backgroundColor = .white
+//                containerView.translatesAutoresizingMaskIntoConstraints = false
+//                let headtext = UILabel()
+////                headtext.text = " \(ProjectName)"
+//                headtext.textColor = .black
+//                headtext.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+//                headtext.textAlignment = .center
+//                headtext.translatesAutoresizingMaskIntoConstraints = false
+//                containerView.addSubview(headtext)
+//
+//                UIKit.NSLayoutConstraint.activate([
+//                    headtext.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+//                    headtext.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+//                    containerView.heightAnchor.constraint(equalToConstant: 50),
+//                    containerView.widthAnchor.constraint(equalToConstant: 180)
+//                ])
+//                return containerView
+//            }
+//            func Save() -> UIButton {
+//                let button = UIButton(type: .system)
+//                button.setTitle("Save", for: .normal)
+//                button.setTitleColor(.white, for: .normal)
+//                button.backgroundColor = .SavedButton
+//                button.layer.cornerRadius = 18
+//                button.titleLabel?.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+//                button.translatesAutoresizingMaskIntoConstraints = false
+//
+//                return button
+//            }
+//            func Cancel() -> UIButton {
+//                let button = UIButton(type: .system)
+//                button.setTitle("Cancel", for: .normal)
+//                button.setTitleColor(.white, for: .normal)
+//                button.backgroundColor = .AddButton
+//                button.layer.cornerRadius = 18
+//                button.titleLabel?.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+//                button.translatesAutoresizingMaskIntoConstraints = false
+//                return button
+//            }
+//        }
+//    }
+//
+//    override func viewDidLoad() {
+//        super.viewDidLoad()
+//
+//        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
+//        view.addGestureRecognizer(tapGesture)
+//
+//        view.backgroundColor = .white
+//        let logoImageView = UIImageView()
+//        logoImageView.image = UIImage(named: "Logo")
+//        logoImageView.contentMode = .scaleAspectFit
+//        logoImageView.translatesAutoresizingMaskIntoConstraints = false
+//        view.addSubview(logoImageView)
+//
+//        view.addSubview(scrollView)
+//        scrollView.addSubview(contentView)
+//        NSLayoutConstraint.activate([
+//                logoImageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -20),
+//                logoImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+//                logoImageView.widthAnchor.constraint(equalToConstant: 100),
+//                logoImageView.heightAnchor.constraint(equalToConstant: 100),
+//
+//                scrollView.topAnchor.constraint(equalTo: logoImageView.bottomAnchor),
+//                scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+//                scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+//                scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+//
+//                contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
+//                contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
+//                contentView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
+//                contentView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor),
+//                contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor)
+//            ])
+//
+//
+//        let MainClass = MainContainerView()
+//        MainClass.translatesAutoresizingMaskIntoConstraints = false
+//        contentView.addSubview(MainClass)
+//
+//        let Class = MainContainerView.ProjectDetailContainerView()
+//        Class.translatesAutoresizingMaskIntoConstraints = false
+//        contentView.addSubview(Class)
+//
+//
+//        let View = MainClass.ViewContainer()
+//        contentView.addSubview(View)
+//        View.translatesAutoresizingMaskIntoConstraints = false
+//
+//        let SubView = Class.SubViewContainer()
+//        contentView.addSubview(SubView)
+//        SubView.translatesAutoresizingMaskIntoConstraints = false
+//
+//        NSLayoutConstraint.activate([
+//            MainClass.topAnchor.constraint(equalTo: contentView.topAnchor),
+//            MainClass.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+//            MainClass.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+//            MainClass.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
+//
+//            View.topAnchor.constraint(equalTo: contentView.topAnchor),
+//            View.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+//            View.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+//            View.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: 100),
+//
+//            SubView.topAnchor.constraint(equalTo: View.topAnchor, constant: 80),
+//            SubView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+//            SubView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+//            SubView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -30),
+//            contentView.heightAnchor.constraint(greaterThanOrEqualTo: view.heightAnchor, multiplier: 1)
+//        ])
+//
+//        let pageName = Class.Heading(ProjectName: "Project Detail")
+//        contentView.addSubview(pageName)
+//        NSLayoutConstraint.activate([
+//            pageName.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 10),
+//            pageName.centerXAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 120)
+//        ])
+//
+////        let pageName = Class.Heading(ProjectName: "Estimated Price")
+////        View.addSubview(pageName)
+////        NSLayoutConstraint.activate([
+////            pageName.centerXAnchor.constraint(equalTo: view.centerXAnchor, constant: -90),
+////            pageName.centerYAnchor.constraint(equalTo: view.centerYAnchor, constant: -255)
+////        ])
+//
+////        let MainClass = MainContainerView()
+////        MainClass.translatesAutoresizingMaskIntoConstraints = false
+////        view.addSubview(MainClass)
+////
+////        let Class = MainContainerView.ProjectDetailContainerView()
+////        Class.translatesAutoresizingMaskIntoConstraints = false
+////        view.addSubview(Class)
+////
+////        let View = MainClass.ViewContainer()
+////        view.addSubview(View)
+////        View.translatesAutoresizingMaskIntoConstraints = false
+////
+////        UIKit.NSLayoutConstraint.activate([
+////            View.leftAnchor.constraint(equalTo: view.leftAnchor),
+////            View.rightAnchor.constraint(equalTo: view.rightAnchor),
+////            View.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+////            View.heightAnchor.constraint(equalTo: view.heightAnchor, multiplier: 0.837)
+////        ])
+////
+////        let SubView = Class.SubViewContainer()
+////        view.addSubview(SubView)
+////        SubView.translatesAutoresizingMaskIntoConstraints = false
+////
+////        UIKit.NSLayoutConstraint.activate([
+////            SubView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 16.5),
+////            SubView.rightAnchor.constraint(equalTo: view.rightAnchor),
+////            SubView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -40),
+////            SubView.heightAnchor.constraint(equalTo: view.heightAnchor, multiplier: 0.70),
+////            SubView.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: 0.92)
+////        ])
+////
+////        UIKit.NSLayoutConstraint.activate([
+////            logoImageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -20),
+////            logoImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+////            logoImageView.widthAnchor.constraint(equalToConstant: 100),
+////            logoImageView.heightAnchor.constraint(equalToConstant: 100)
+////        ])
+//        tempIndex = 0
+//        if tempIndex ?? 0  < totalArea.count {
+//            let index = tempIndex ?? 0
+//            let area = totalArea[index]
+//            let price = totalPrice[index]
+//            let ceiling = ceilingCategory[index]
+//            let hook = hookCategory[index]
+//            let binding = bindingCategory[index]
+//            let SDate = startDate[index]
+//            let Ceiling = Class.Ceiling(/*CeilingName: ceiling*/)
+//            let Cname = CName[index]
+//            let Cadd = CAddress[index]
+//            let CPhNum = CPhoneNumer[index]
+//
+//            let CustomerName = Class.CustomerName(/*CName: Cname*/)
+//            SubView.addSubview(CustomerName)
+//            CustomerName.frame = CGRect(x: 20, y: 15, width: 330, height: 60)
+//            let CustomerAdd = Class.CustomerAddress(/*CAddress: Cadd*/)
+//            SubView.addSubview(CustomerAdd)
+//            CustomerAdd.frame = CGRect(x: 20, y: 90, width: 330, height: 60)
+//            let CustomerPhNum = Class.CustomerPhNum(/*CPhNum: CPhNum*/)
+//            SubView.addSubview(CustomerPhNum)
+//            CustomerPhNum.frame = CGRect(x: 20, y: 165, width: 330, height: 60)
+//
+//            SubView.addSubview(Ceiling)
+//            Ceiling.frame = CGRect(x: 20, y: 240, width: 330, height: 60)
+//            let Hook = Class.Hook(/*HookName: hook*/)
+//            SubView.addSubview(Hook)
+//            Hook.frame = CGRect(x: 20, y: 315, width: 330, height: 60)
+//
+//            let Binding = Class.Bindind(/*BindingName: binding*/)
+//            SubView.addSubview(Binding)
+//            Binding.frame = CGRect(x: 20, y: 390, width: 330, height: 60)
+//
+//            let StartDate = Class.StartDate(/*SDate: SDate*/)
+//            SubView.addSubview(StartDate)
+//            StartDate.frame = CGRect(x: 20, y: 465, width: 330, height: 60)
+//
+//            let EndDate = Class.Complete_Date()
+//            SubView.addSubview(EndDate)
+//            EndDate.frame = CGRect(x: 20, y: 540, width: 330, height: 60)
+//
+//            let text = Class.Area(/*Area: area*/)
+//            SubView.addSubview(text)
+//            text.frame = CGRect(x: 20, y: 615, width: 330, height: 60)
+//
+//            let priceText = Class.Total_Price(/*Total_Price: price*/)
+//            SubView.addSubview(priceText)
+//            priceText.frame = CGRect(x: 20, y: 690, width: 330, height: 60)
+//            }else {
+//                print("Invalid index or no data found")
+//        }
+//
+//        DatePicker.datePickerMode = .date
+//        DatePicker.preferredDatePickerStyle = .inline
+//        DatePicker.addTarget(self, action: #selector(dateChanged(_:)), for: .valueChanged)
+//        txtC.inputView = DatePicker
+//        txtC.delegate = self
+//
+//        let dateTextField = Class.Complete_Date()
+//        dateTextField.frame = CGRect(x: 38, y: 538, width: 330, height: 60)
+//        view.addSubview(dateTextField)
+//        let Savebutton = Class.Save()
+//        SubView.addSubview(Savebutton)
+//        NSLayoutConstraint.activate([
+//            Savebutton.leftAnchor.constraint(equalTo: Class.leftAnchor, constant: 35),
+//            Savebutton.widthAnchor.constraint(equalToConstant: 130),
+//            Savebutton.heightAnchor.constraint(equalToConstant: 55),
+//            Savebutton.topAnchor.constraint(equalTo: Class.topAnchor, constant: 840),
+//        ])
+//        let Cancelbutton = Class.Cancel()
+//        SubView.addSubview(Cancelbutton)
+//        NSLayoutConstraint.activate([
+//            Cancelbutton.centerXAnchor.constraint(equalTo: Class.centerXAnchor, constant: 300),
+//            Cancelbutton.widthAnchor.constraint(equalToConstant: 130),
+//            Cancelbutton.heightAnchor.constraint(equalToConstant: 55),
+//            Cancelbutton.topAnchor.constraint(equalTo: Class.topAnchor, constant: 840),
+//        ])
+//        Cancelbutton.addTarget(self, action: #selector(Back), for: .touchUpInside)
+//        Savebutton.addTarget(self, action: #selector(Saved), for: .touchUpInside)
+//    }
+//
+//    @objc func handleTap(){
+//        self.view.endEditing(true)
+//    }
+//
+//    @objc func Saved() {
+//        if (txtC.text?.isEmpty ?? true) {
+//            let alert = UIAlertController(title: "Missing Completion Date", message: "Please select a completion date.", preferredStyle: .alert)
+//            alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+//            present(alert, animated: false, completion: nil)
+//            return
+//        }
+//
+//        let alertController = UIAlertController(
+//            title: "Saved Project",
+//            message: "Are you sure you want to complete this task?",
+//            preferredStyle: .alert
+//        )
+//
+//        let noAction = UIAlertAction(title: "No", style: .cancel, handler: nil)
+//
+//        let yesAction = UIAlertAction(title: "Yes", style: .destructive) { [weak self] _ in
+//            guard let self = self, tempIndex ?? 0  < self.totalArea.count else { return }
+//
+//            if tempIndex ?? 0 < self.totalArea.count,
+//               tempIndex ?? 0  < self.totalPrice.count,
+//               tempIndex ?? 0  < self.ceilingCategory.count,
+//               tempIndex ?? 0  < self.hookCategory.count,
+//               tempIndex ?? 0  < self.bindingCategory.count,
+//               tempIndex ?? 0  < self.startDate.count
+//            {
+//
+//                let area = self.totalArea[tempIndex ?? 0 ]
+//                let price = self.totalPrice[tempIndex ?? 0 ]
+//                let ceiling = self.ceilingCategory[tempIndex ?? 0 ]
+//                let hook = self.hookCategory[tempIndex ?? 0 ]
+//                let binding = self.bindingCategory[tempIndex ?? 0 ]
+//                let StartDate = self.startDate[tempIndex ?? 0 ]
+//
+//                CompT_Area.append(area)
+//                CompTExpense.append(price)
+//                CompTCeilingCategory.append(ceiling)
+//                CompTHookCategory.append(hook)
+//                CompTBindingCategory.append(binding)
+//                CompTStartDates.append(StartDate)
+//                CompleteDates.append(completeDate ?? Date())
+//
+//                CompTsaveSelection()
+//
+//                print(CompleteDates)
+//                print(CompleteDates)
+//            }
+//            self.totalArea.remove(at: tempIndex ?? 0 )
+//            Total_Area.remove(at: tempIndex ?? 0 )
+//
+//            if tempIndex ?? 0  < self.totalPrice.count {
+//                print(CompleteDates)
+//                self.totalPrice.remove(at: tempIndex ?? 0 )
+//                TotalPrice.remove(at: tempIndex ?? 0 )
+//            }
+//            if tempIndex ?? 0  < self.ceilingCategory.count {
+//                self.ceilingCategory.remove(at: tempIndex ?? 0 )
+//                selectedCeilingCategory.remove(at: tempIndex ?? 0 )
+//            }
+//            if tempIndex ?? 0  < self.hookCategory.count {
+//                self.hookCategory.remove(at: tempIndex ?? 0 )
+//                selectedHookCategory.remove(at: tempIndex ?? 0 )
+//            }
+//            if tempIndex ?? 0  < self.bindingCategory.count {
+//                self.bindingCategory.remove(at: tempIndex ?? 0 )
+//                selectedBindingCategory.remove(at: tempIndex ?? 0 )
+//            }
+//            if tempIndex ?? 0  < self.startDate.count {
+//                self.startDate.remove(at: tempIndex ?? 0 )
+//                StartDates.remove(at: tempIndex ?? 0 )
+//            }
+//            saveSelection()
+//
+//            self.view.subviews.forEach { $0.removeFromSuperview() }
+//            self.view.setNeedsLayout()
+//            self.view.layoutIfNeeded()
+//            let GoBack = PendingProjectViewController()
+//            GoBack.modalPresentationStyle = .fullScreen
+//            self.present(GoBack, animated: false, completion: nil)
+//            self.viewDidLoad()
+//        }
+//
+//        alertController.addAction(noAction)
+//        alertController.addAction(yesAction)
+//        self.present(alertController, animated: false, completion: nil)
+//    }
+//
+//    @objc func Back() {
+//        let nav = PendingProjectViewController()
+//        nav.modalPresentationStyle = .fullScreen
+//        self.present(nav, animated: false, completion: nil)
+//    }
+//
+//    @objc func dateChanged(_ sender: UIDatePicker) {
+//        completeDate = sender.date
+//        let formatter = DateFormatter()
+//        formatter.dateFormat = "dd-MM-yyyy"
+//        formatter.dateStyle = .medium
+//        txtC.text = formatter.string(from: sender.date)
+//        view.endEditing(true)
+//    }
+//
+//}
+//extension Pending_Project_Detail: UITextFieldDelegate{
+//    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+//        if textField == txtC && textField.text?.isEmpty == true {
+//            txtC.text = DateFormatter.localizedString(from: DatePicker.date, dateStyle: .medium, timeStyle: .none)
+//        }
+//        return true;
+//    }
+//}
+//
+//#Preview{
+//    Pending_Project_Detail()
+//}
+
+
+
+
+
+
+
+
+
+
+
